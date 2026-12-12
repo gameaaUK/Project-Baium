@@ -310,6 +310,22 @@ def run_db(client_dir):
         return False
 
 
+def undo_db(client_dir):
+    db = os.path.join(client_dir, "game", "db", "compact.sqlite3")
+    if not os.path.exists(db):
+        log(f"db not found: {db}", False)
+        return False
+    sys.path.insert(0, HERE)
+    import migrate_baium_statue_db as mig
+    try:
+        mig.rollback(db)   # removes npcs 8000013/8000012, models 8000010, actor_models 8000009
+        log("db: Baium rows removed (pre-patch state)", True)
+        return True
+    except SystemExit as e:
+        log(f"db rollback: {e}", False)
+        return False
+
+
 # ---------------------------------------------------------------- main
 def main():
     p = argparse.ArgumentParser(add_help=True)
@@ -317,6 +333,8 @@ def main():
     p.add_argument("--assets", help="alternative flat asset dir (e.g. variants\\no_cal) — for crash bisection")
     p.add_argument("--status", action="store_true")
     p.add_argument("--rollback", action="store_true")
+    p.add_argument("--full-restore", action="store_true",
+                   help="rollback game_pak AND remove the DB rows the patcher added")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--no-self-update", action="store_true")
     a = p.parse_args()
@@ -337,6 +355,14 @@ def main():
     if a.rollback:
         okk = rollback_pak(pak, STATE_DIR)
         summary(0 if okk else 1)
+    if a.full_restore:
+        if os.path.exists(os.path.join(STATE_DIR, "pre_patch.json")):
+            okk = rollback_pak(pak, STATE_DIR)
+        else:
+            log("pak: no pre-patch snapshot — nothing to roll back", True)
+            okk = True
+        okd = undo_db(client)
+        summary(0 if (okk and okd) else 1)
     if a.status:
         import pak_add as K
         f, info = K.open_pak(pak)

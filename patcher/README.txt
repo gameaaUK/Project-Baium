@@ -27,6 +27,13 @@ Other modes (run from a console):
   BaiumPatcher.cmd --rollback    undo the last pak change (state\ snapshot)
   BaiumPatcher.cmd --offline     skip the self-update check
 
+RESTORE (double-click):  BaiumRestore.cmd
+  Full undo in one click: rolls game_pak back to the pre-patch snapshot AND
+  removes the 4 DB rows it added (npcs 8000012/8000013, models 8000010,
+  actor_models 8000009). After it, neither Baium NPC appears in-game;
+  re-run BaiumPatcher.cmd to re-apply. Idempotent (safe to run twice).
+  Console equivalent: patcher.py --full-restore (pak-only: --rollback).
+
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 

@@ -1,12 +1,13 @@
 # MANIFEST.txt — md5 of every file this patcher ships/distributes.
 # format: <md5>  <relative/path>   (self-update compares these; regenerate on any change)
 612c50161bc18cddf20a3e445fb8cc9d  BaiumPatcher.cmd
-df1273b3e4323eaef9b3504613eb8c86  README.txt
-30a04cf33ee91a3ecf4b75c71268f316  VERSION
+5cc82c9e5f584187b5336d4144db7828  BaiumRestore.cmd
+e3e9096f34607f08f74cbf52e79c0524  README.txt
+4049400e232490d58f1e26d9ab973a03  VERSION
 9dacbc26a09d5adaa50dc5e20d1048e7  migrate_baium_statue_db.py
 d9ee200ec2ce7158eb6845d1ce5cfa56  pak_add.py
-12abb2ecfff7c26e2850fd0b47083f9c  patch_log.txt
-e488f2e9c748fa5e814339b61baa8617  patcher.py
+39c2938e5514dc65a5d00ac725b444e2  patch_log.txt
+bb834be503a460f3465580feebc7c650  patcher.py
 a42180ba921bb255bde9743d766b3d4e  variants/legacy6/baium_statue.cdf
 5f7911f2203807db877a13eba70c3c12  variants/legacy6/baium_statue.chr
 c7673bcfd3805600a09f37819305654b  variants/legacy6/baium_statue.mtl

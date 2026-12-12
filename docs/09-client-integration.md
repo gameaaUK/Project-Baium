@@ -12,9 +12,11 @@ Everything needed to take the reconstructed character into the actual ArcheAge 1
 4. applies the DB migration (v2, idempotent) to `<client>\game\db\compact.sqlite3`,
 5. prints a PASS/FAIL report and logs to `patch_log.txt`.
 
-Client dir: `--client` > `client_path.txt` > `$BAUM_CLIENT` > `D:\SSH Archeage\AA1.2_client\ArcheAge_1.2` (prompted + saved once if missing). Modes: `--status` (inspect, change nothing), `--rollback` (undo last pak change), `--offline`.
+Client dir: `--client` > `client_path.txt` > `$BAUM_CLIENT` > `D:\SSH Archeage\AA1.2_client\ArcheAge_1.2` (prompted + saved once if missing). Modes: `--status` (inspect, change nothing), `--rollback` (undo last pak change), `--full-restore` (pak + DB rows), `--offline`, `--assets <dir>` (crash-bisect variants under `variants/`: `no_cal`, `no_pp`, `legacy6`).
 
-Tested end-to-end (2026-12-12, real server game_pak + pristine official client DB): pristine patch (8 entries, fileCount 218068→218076, verify 8/8), idempotent re-run (UP-TO-DATE fast path), rollback (tail_identical), **old-6-file state → dropped 6 + added 8** (fileCount 218074→218076, verify 8/8), self-update download path (file:// fake repo, VERSION refreshed). Requires Python 3 + `cryptography`/`pycryptodome` on the client machine.
+**Restore = double-click `patcher/BaiumRestore.cmd`** (v1.2.0): full undo — pak tail rollback (byte-identical, verified) + removal of the 4 DB rows; idempotent; re-run the patcher to re-apply. Tested: patch → full-restore → status shows fileCount 218068 / 0 entries / rows ABSENT; second full-restore is a no-op PASS.
+
+Tested end-to-end (2026-12-12, real server game_pak + pristine official client DB): pristine patch (8 entries, fileCount 218068→218076, verify 8/8), idempotent re-run (UP-TO-DATE fast path), rollback (tail_identical), **old-6-file state → dropped 6 + added 8** (fileCount 218074→218076, verify 8/8), self-update download path (file:// fake repo, VERSION refreshed), full-restore (pak+DB, idempotent). Requires Python 3 + `cryptography`/`pycryptodome` on the client machine.
 
 The manual path below remains valid and is what the patcher automates.
 
