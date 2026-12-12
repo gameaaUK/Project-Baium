@@ -34,6 +34,21 @@ RESTORE (double-click):  BaiumRestore.cmd
   re-run BaiumPatcher.cmd to re-apply. Idempotent (safe to run twice).
   Console equivalent: patcher.py --full-restore (pak-only: --rollback).
 
+BISECT THE 8000013 CRASH (double-click):  BaiumBisect.cmd
+  Menu-driven tester for the client crash when NPC 8000013 renders. Each
+  option installs ONE variant, you test in-game (/spawn npc 8000013), then
+  press [R] to restore before the next test. Change one variable per test:
+    [1] FULL    8 files, PhysicalProxies + .cal        (expected: crash)
+    [2] no_pp   .chr WITHOUT PhysicalProxies, +.cal    (isolates the PP chunk)
+    [3] no_cal  .cal/.bonelodxml removed, PP kept      (isolates the .cal)
+    [4] legacy6 ball-era 6-file package                (expected: yellow ball)
+  It is the same patcher.py underneath; the variants\ dirs hold the per-test
+  asset sets. Reading the result:
+    no_pp renders/yellow-balls  -> PhysicalProxies is the culprit
+    no_pp still crashes         -> run no_cal next
+    no_cal renders/yellow-balls -> .cal/.bonelodxml (juggernaut anim DB) is it
+    no_cal still crashes        -> deeper .chr (skeleton/skinning/mesh)
+
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 
