@@ -1,5 +1,7 @@
 # 01 — Environment and tools
 
+**Path caveat:** every `/home/archeage/...` path in this repo's docs is the original host's layout — substitute your own root on a new machine. `docs/12-fresh-install-runbook.md` is the new-machine entry point. Baseline numbers elsewhere (fileCount 218068, DB max-ids) are pinned to the 2026-11-21.2 official client; re-derive them if your client build differs.
+
 ## Hosts
 
 | Machine | Role | Notes |

@@ -24,6 +24,8 @@ Snapshot: **2026-12-12, end of Phase 13b.**
 
 ## Immediate next action (one round-trip, one question)
 
+**On any NEW machine, start with `12-fresh-install-runbook.md`** — it supersedes the manual steps below for fresh installs (client = double-click patcher; fresh server = migrate + `artifacts/canonical_baium_rows.sql`; re-derivation uses the shipped `data/baium_statue.glb`).
+
 1. Client machine: `restore_baium_statue.cmd` → `install_baium_statue.cmd` → expect `VERIFY_OK` + `INSTALL OK`, `.chr` md5 `ac5dd7a9…`.
 2. Restart client.
 3. `/spawn npc 8000013` (or walk to X 9615 Y 10358).

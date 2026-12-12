@@ -9,15 +9,14 @@ Written **AI-to-AI**: every step carries the exact command, the expected output,
 ## Repo map
 
 ```
-docs/            the tutorial, phases 00–11 (read in order; 10 is the diagnosis playbook)
+docs/            the tutorial, phases 00–12 (12 = fresh-install runbook; 10 = diagnosis playbook)
 tools/           every script used in the pipeline, verbatim copies (see each doc for usage)
-patcher/         the double-click auto-patcher (BaiumPatcher.cmd + assets + self-update)
-artifacts/       small validation reports (JSON/MD) + BINARY_MD5_MANIFEST.txt for the big files
+patcher/         the double-click auto-patcher + restore (BaiumPatcher.cmd / BaiumRestore.cmd, assets, self-update)
+data/            baium_statue.glb (chr_writer input) + umodel_export/ gltf+bin (baium, baium_npc, manadragora)
+artifacts/       validation reports (JSON/MD), canonical_baium_rows.sql (fresh-server canonical rows), BINARY_MD5_MANIFEST.txt
 ```
 
-Big binaries (GLB/BLEND/DDS/ukx exports, ~50 MB) are NOT shipped — regenerate them with the documented commands; `artifacts/BINARY_MD5_MANIFEST.txt` pins their expected md5s.
-
-**Client-side deployment = double-click `patcher/BaiumPatcher.cmd`.** It self-updates from this repo, syncs the 8 client files into `game_pak` (idempotent; handles pristine / old-install / previous-patcher states), applies the DB migration, and prints a PASS/FAIL report — details in `docs/09`.
+Big binaries (BLEND, umodel logs, ~20 MB) are NOT shipped — regenerate per the docs; `data/` + `patcher/assets/` carry everything needed to install and re-derive without the L2 files. **Client-side deployment = double-click `patcher/BaiumPatcher.cmd`**; undo = `patcher/BaiumRestore.cmd`; fresh-machine guide = `docs/12`.
 
 ## Navigation
 
@@ -35,6 +34,7 @@ Big binaries (GLB/BLEND/DDS/ukx exports, ~50 MB) are NOT shipped — regenerate 
 | `09-client-integration.md` | Phase 13: game_pak tooling, install/restore, DB migration, spawn swap, GM commands | Deploying to client/server |
 | `10-diagnosis-playbook.md` | Failure classes A–F; the yellow-ball and crash-when-inside case studies | Something renders wrong |
 | `11-status-and-next-steps.md` | PASS/FAIL/NOT TESTED table, open items, stage 2 plan, rollbacks | Resuming work |
+| `12-fresh-install-runbook.md` | New machine / fresh server / fresh client install; shipped-vs-missing matrix; verification checklist | First thing on any NEW machine |
 
 ## Standing rules (do not break)
 

@@ -1,13 +1,21 @@
-# md5 manifest of large artifacts (NOT shipped in this repo; regenerate per docs/04+05)
+# BINARY_MD5_MANIFEST — pins for the large artifacts.
+# SHIPPED IN REPO: data/ (glb + umodel exports) and patcher/assets/ (the 8 client files).
+# NOT SHIPPED (regenerate per docs): .blend, umodel logs, L2 packages, game_pak.
 
-21a2051acb6b5fb13bd8a6b51703cbd2      45086  /home/archeage/AAemu/lineage/baium/umodel_export/baium_m00.gltf
-7f3bd0c1258a56fa4c9b36294acc99ab     311716  /home/archeage/AAemu/lineage/baium/umodel_export/baium_m00.bin
-d1dfe388b400ffd5a00024793ccb4699      45112  /home/archeage/AAemu/lineage/baium/umodel_export/baium_npc_m00.gltf
-7f3bd0c1258a56fa4c9b36294acc99ab     311716  /home/archeage/AAemu/lineage/baium/umodel_export/baium_npc_m00.bin
-3087d13233aa839190c1250283a499b0    2471728  /home/archeage/AAemu/lineage/baium/statue/baium_statue.glb
-c6bc587373437a68c32cc229b5f0b13e    1633802  /home/archeage/AAemu/lineage/baium/statue/baium_statue.blend
-ac5dd7a9ae71608628ceab8d4cb38a5c     603511  /home/archeage/AAemu/lineage/baium/chr_test/baium_statue.chr
-a42180ba921bb255bde9743d766b3d4e        255  /home/archeage/AAemu/lineage/baium/statue/test_package/objects/characters/monster/baium/baium_statue/baium_statue.cdf
-c7673bcfd3805600a09f37819305654b       2530  /home/archeage/AAemu/lineage/baium/statue/test_package/objects/characters/monster/baium/baium_statue/baium_statue.mtl
-af66033e8bd7108418fc594f379db346        428  /home/archeage/AAemu/lineage/baium/statue/test_package/objects/characters/monster/baium/baium_statue/baium_statue.cal
-dd9276c20a34b5b2302fb7faa1af71f1       6037  /home/archeage/AAemu/lineage/baium/statue/test_package/objects/characters/monster/baium/baium_statue/baium_statue.bonelodxml
+== shipped: data/ ==
+3087d13233aa839190c1250283a499b0    2471728  data/baium_statue.glb
+7f3bd0c1258a56fa4c9b36294acc99ab     311716  data/umodel_export/baium_m00.bin
+21a2051acb6b5fb13bd8a6b51703cbd2      45086  data/umodel_export/baium_m00.gltf
+7f3bd0c1258a56fa4c9b36294acc99ab     311716  data/umodel_export/baium_npc_m00.bin
+d1dfe388b400ffd5a00024793ccb4699      45112  data/umodel_export/baium_npc_m00.gltf
+ee9886415798da398c14aec28e605448      49956  data/umodel_export/manadragora_m00.bin
+9e64eb13c41d0f6e77026799847cb986      17012  data/umodel_export/manadragora_m00.gltf
+
+== shipped: patcher/assets/ (the 8 client files) ==
+ac5dd7a9ae71608628ceab8d4cb38a5c  603511  baium_statue.chr (with PhysicalProxies)
+5f7911f2203807db877a13eba70c3c12  602921  variants/no_pp .chr (= ball-era 5f7911f2... byte-identical)
+
+== not shipped (md5 pins for regenerated files) ==
+c6bc587373437a68c32cc229b5f0b13e    1633802  statue/baium_statue.blend (NOT shipped)
+2d4f1836ab99619ffae19bb988ad2b63     221529  umodel_export/umodel_baium.log (NOT shipped)
+  (L2 .ukx/.utx packages + 24.9GB game_pak: come with the client/game files)

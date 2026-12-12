@@ -81,7 +81,9 @@ Idempotent (every insert guarded by an existence check; re-running is a safe no-
 - `localized_texts` real layout is `(id, tbl_name, tbl_column_name, idx, ko, en_us, …)` — NOT `(id, language, text)`. Shipped precedent: npcs 1310/10124 have no `tbl_name='npcs'` row and still render → name falls back to `npcs.name`; `--with-name-text` adds them best-effort.
 - `--apply` prints a join check resolving both NPCs to their `.cdf` paths; `--rollback` removes all four rows; server DB is a no-op (rows already present).
 
-Apply to **both** DBs: client `game\db\compact.sqlite3` (user runs `--apply` Windows-side) and server `Data\compact.sqlite3` (already applied; backup `compact.sqlite3.bak-baium-statue`). NPC 8000012's boss AI lives in the SERVER DB — client rows are display/resolution only.
+Apply to **both** DBs: client `game\db\compact.sqlite3` (the patcher does this) and server `Data\compact.sqlite3`. NPC 8000012's boss AI lives in the SERVER DB — client rows are display/resolution only.
+
+**Fresh-server caveat (tested 2026-12-12):** the v2 bootstrap clones 8000012 from shipped npc 1310 → ai_file_id 15 / faction 164 / grade 1 (display-correct, boss-AI-wrong). After `--apply` on a fresh server, run **`artifacts/canonical_baium_rows.sql`** to restore the canonical server values (8000012: ai 13, faction 115, grade 5, tendency 2). Trap: these tables have **no primary key on `id`** — the canonical SQL uses DELETE+INSERT (INSERT OR REPLACE would duplicate). Verified idempotent by double-apply. See `12` Path 2.
 
 ## Spawn swap + axis convention
 
