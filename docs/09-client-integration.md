@@ -46,7 +46,7 @@ restore_baium_statue.cmd "…\game_pak"
 
 **If an older install (e.g. the 6-file package) is already in the pak, run `restore` FIRST** — `add` refuses on name collision. **Restart the client after install** — it holds the pak open.
 
-## DB migration — `tools/migrate_baium_statue_db.py`
+## DB migration — `tools/migrate_baium_statue_db.py` (v2)
 
 Idempotent (every insert guarded by an existence check; re-running is a safe no-op). Adds:
 
@@ -54,9 +54,16 @@ Idempotent (every insert guarded by an existence check; re-running is a safe no-
 |---|---|
 | `actor_models` | 8000009 → `model_file = objects/characters/monster/baium/baium_statue/baium_statue.cdf` |
 | `models` | 8000010 `baium_statue` (sub_id → 8000009) |
-| `npcs` | 8000013 `BaiumStatueTest` — clone of 8000012's AI/spawn fields, `model_id` 8000010 |
+| `npcs` | 8000012 `Baium` (model 586) — **bootstrapped from shipped npc 1310 if absent** |
+| `npcs` | 8000013 `BaiumStatueTest` — clone of 8000012, `model_id` 8000010 |
 
-Apply to **both** DBs: client `game\db\compact.sqlite3` (user runs `--apply` Windows-side) and server `Data\compact.sqlite3` (already applied; backup `compact.sqlite3.bak-baium-statue`). `--rollback` reverses. NPC 8000012 and its boss AI are NOT touched by the migration.
+**v2 (2026-12-12) — client-DB-safe.** Verified against the pristine official client DB (`AAemu_client_official_2026-11-21.2` → `game/db/compact.sqlite3`):
+- v1 cloned 8000013 **from 8000012** and silently skipped when 8000012 was absent (pristine client DBs have no 8000012) → NPCs vanished after a client-DB restore. v2 bootstraps 8000012 from `--source-npc` (default **1310**, a shipped juggernaut NPC that renders in-client), overriding only identity fields (name, level, scale 2.0, model_id, equips→NULL, crowd_effect→f, comments); structural render-relevant fields (grade/kind/template/tendency/milestone/translate) keep the shipped row's known-good values.
+- Client schema uses lowercase `level`/`comment` (server: `LEVEL`/`COMMENT`) → v2 matches override keys case-insensitively.
+- `localized_texts` real layout is `(id, tbl_name, tbl_column_name, idx, ko, en_us, …)` — NOT `(id, language, text)`. Shipped precedent: npcs 1310/10124 have no `tbl_name='npcs'` row and still render → name falls back to `npcs.name`; `--with-name-text` adds them best-effort.
+- `--apply` prints a join check resolving both NPCs to their `.cdf` paths; `--rollback` removes all four rows; server DB is a no-op (rows already present).
+
+Apply to **both** DBs: client `game\db\compact.sqlite3` (user runs `--apply` Windows-side) and server `Data\compact.sqlite3` (already applied; backup `compact.sqlite3.bak-baium-statue`). NPC 8000012's boss AI lives in the SERVER DB — client rows are display/resolution only.
 
 ## Spawn swap + axis convention
 

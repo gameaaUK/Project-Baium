@@ -53,6 +53,13 @@ Fix shipped (package v2, 8 files): `.chr` rebuilt with the reference PhysicalPro
 - The exact `install_baium_statue.cmd` output (VERIFY_OK line + printed md5s).
 - Whether `/spawn npc 8000012` (control) renders.
 
+## Case study 3 — "both NPCs gone after client-DB restore" (RESOLVED server-side)
+
+Symptoms: user replaced the client `compact.sqlite3` with the pristine official backup (`AAemu_client_official_2026-11-21.2`); BOTH 8000012 and 8000013 vanished entirely — not even yellow balls.
+Diagnosis (verified by extracting the backup's DB): the official client DB predates ALL custom rows (npcs 8000012/8000013, models 8000010, actor_models 8000009 absent). Row present → client attempts render (ball on failure); row absent → client never attempts. **The client reads these DB rows to decide rendering** — useful proof of the resolution path.
+Compounding bug: migration v1 cloned 8000013 from 8000012 and silently skipped when 8000012 was absent; pristine client DBs have no 8000012. Fixed in v2 (bootstrap 8000012 from shipped npc 1310; case-insensitive `level`/`comment` overrides; `localized_texts` multi-language layout handled — see `09`).
+Lesson: a client-DB restore is a full reset of client-side resolution — re-run the migration (v2, idempotent) after ANY client DB swap. And: if the client re-replaces its DB on launch, custom rows will keep vanishing → re-apply per session or find the client's DB-update mechanism.
+
 ## General debugging rules that emerged
 
 1. **Invalidate your own landmarks.** Two "known-good" offsets survived for sessions before byte-level inspection killed them (`03`). Re-verify anchors after any toolchain change.
