@@ -1,0 +1,56 @@
+# Project Baium — Lineage 2 → ArcheAge character reconstruction
+
+**Status: Phase 13b** (2026-12-12). Fixed client package (PhysicalProxies `.chr` + `.cal` + `.bonelodxml`) is built and server-verified (audit 23 PASS / 0 FAIL, pak cycle `VERIFY_OK`). **Awaiting: Windows client reinstall + in-client render test.**
+
+This repo is the complete, tutorial-style record of reconstructing the original **dormant stone Baium** (Lineage 2 NPC 29025) from UE2.5 Lineage 2 `.ukx` packages and installing it into the **ArcheAge 1.2 (CryEngine)** client as a testable character.
+
+Written **AI-to-AI**: every step carries the exact command, the expected output, and the pitfall that cost us time. If you are an agent resuming this work, read `docs/00` then jump by the navigation table below. Do not re-derive what a doc marks **SOLID** — those claims are backed by tool output recorded in `artifacts/`.
+
+## Repo map
+
+```
+docs/            the tutorial, phases 00–11 (read in order; 10 is the diagnosis playbook)
+tools/           every script used in the pipeline, verbatim copies (see each doc for usage)
+artifacts/       small validation reports (JSON/MD) + BINARY_MD5_MANIFEST.txt for the big files
+```
+
+Big binaries (GLB/BLEND/DDS/ukx exports, ~50 MB) are NOT shipped — regenerate them with the documented commands; `artifacts/BINARY_MD5_MANIFEST.txt` pins their expected md5s.
+
+## Navigation
+
+| Doc | Covers | Read it when |
+|---|---|---|
+| `00-project-overview.md` | Goal, milestones, phase timeline, acceptance criteria, standing rules | First, always |
+| `01-environment-and-tools.md` | Hosts, tool versions, no-sudo build patterns, directory layout | Setting up a new machine |
+| `02-l2-packages-and-xor.md` | Where L2 assets live, the `.ukx/.usx/.utx` XOR crack, texture extraction | Touching raw L2 packages |
+| `03-ue25-mesh-format.md` | UE2.5/Lineage2 mesh structs, serialization order, `RestoreLineageMesh()`, the geometric-scoring trap | Parsing mesh bytes yourself |
+| `04-ueviewer-build-linux.md` | Building UE Viewer (gildor2) from source on a no-sudo Linux box | umodel is missing/broken |
+| `05-export-and-validation.md` | Export commands, glTF decode, differential validation (statue ≡ awakened) | Verifying extracted geometry |
+| `06-blender-pipeline.md` | Phase 11: Blender validation, material restore, previews, render pitfalls | Producing/inspecting previews |
+| `07-cryengine-research.md` | Phase 12: `.chr` ground-truth anatomy, converter/reimporter survey, bone-link discovery | Writing/repairing a `.chr` |
+| `08-chr-writer.md` | `chr_writer.py` in depth: records, matrices, coordinate transform, PhysicalProxies | Rebuilding `baium_statue.chr` |
+| `09-client-integration.md` | Phase 13: game_pak tooling, install/restore, DB migration, spawn swap, GM commands | Deploying to client/server |
+| `10-diagnosis-playbook.md` | Failure classes A–F; the yellow-ball and crash-when-inside case studies | Something renders wrong |
+| `11-status-and-next-steps.md` | PASS/FAIL/NOT TESTED table, open items, stage 2 plan, rollbacks | Resuming work |
+
+## Standing rules (do not break)
+
+1. **NPC 8000012 + boss AI + spawn config**: untouched until the standalone character renders correctly in-client. The test NPC is **8000013**.
+2. **Preserve all artifacts**: every probe, dump, backup, and script stays. Nothing gets overwritten; new findings go to new files.
+3. **No visual judgments before structural proof.** A matching bounding box or vertex count proves nothing (see the trap in `03`).
+4. **Reusable tooling over per-mesh scripts.** Fix `ukx-skeletal-inspector` / `chr_writer.py` / `pak_add.py`, don't fork them per asset.
+5. **Report every test PASS / FAIL / NOT TESTED.** Never claim client compatibility without the actual Windows client.
+6. **Pipeline A (CryEngine-side work) is a separate track** — do not let Baium changes leak into it.
+
+## Key numbers (quick reference)
+
+| Thing | Value |
+|---|---|
+| Geometry | 4309 verts, 20028 indices, 6676 tris, 2 primitives (4238 + 2438 faces) |
+| Skeleton | 205 bones, Bip01 hierarchy, socket `e_bone` on head |
+| Statue ≡ awakened geometry | byte-identical export bins, md5 `7f3bd0c1258a56fa4c9b36294acc99ab` |
+| `baium_statue.chr` (current, w/ PhysicalProxies) | 603,511 B, md5 `ac5dd7a9ae71608628ceab8d4cb38a5c`, 21 chunks |
+| Stone textures | `baium_npc_t00` / `baium_npc_t01` (DXT1 1024², RGB ≈ (60,58,51)) — `_sp` masks are NOT diffuse |
+| Test NPC | 8000013 `BaiumStatueTest` → model 8000010 → `baium_statue.cdf`, scale 2.0, spawn X 9615 Y 10358 Z 210 |
+| Live NPC | 8000012 `Baium` (model 586 juggernaut placeholder, scale 2.0) — boss AI intact |
+| game_pak | WIBO format, 218,068 entries at rest; +8 entries = +4,810,752 B (fileCount → 218,076) |

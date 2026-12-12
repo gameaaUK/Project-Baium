@@ -1,0 +1,146 @@
+[
+ {
+  "section": "package",
+  "check": "inventory",
+  "status": "PASS",
+  "detail": "13 files"
+ },
+ {
+  "section": "package",
+  "check": "filename case (all lowercase)",
+  "status": "PASS",
+  "detail": "all lowercase"
+ },
+ {
+  "section": "package",
+  "check": ".mtl texture paths resolve",
+  "status": "PASS",
+  "detail": "10 refs OK (5 local + cubemap global)"
+ },
+ {
+  "section": "package",
+  "check": ".cdf Model File resolves",
+  "status": "PASS",
+  "detail": "objects/characters/monster/baium/baium_statue/baium_statue.chr"
+ },
+ {
+  "section": "package",
+  "check": "baium_statue_df.dds",
+  "status": "PASS",
+  "detail": "magic=b'DDS ' size=1398232 fourcc=b'DXT5'"
+ },
+ {
+  "section": "package",
+  "check": "baium_statue_sp.dds",
+  "status": "PASS",
+  "detail": "magic=b'DDS ' size=1398232 fourcc=b'DXT5'"
+ },
+ {
+  "section": "package",
+  "check": "baium_statue_ddn.dds",
+  "status": "PASS",
+  "detail": "magic=b'DDS ' size=1398232 fourcc=b'DXT5'"
+ },
+ {
+  "section": "chr",
+  "check": "baium chunk table in-bounds",
+  "status": "PASS",
+  "detail": "21 chunks"
+ },
+ {
+  "section": "chr",
+  "check": "reference chunk table in-bounds",
+  "status": "PASS",
+  "detail": "21 chunks"
+ },
+ {
+  "section": "chr",
+  "check": "chunk type sets",
+  "status": "PASS",
+  "detail": "reference-only types: [] (PhysicalProxies 0xacdc0003 deliberately omitted \u2014 converter ignores it; client-tolerance is a test variable); baium-only: none"
+ },
+ {
+  "section": "chr",
+  "check": "chunk versions per type match reference",
+  "status": "PASS",
+  "detail": "all shared types use identical versions"
+ },
+ {
+  "section": "chr",
+  "check": "file signature+version",
+  "status": "PASS",
+  "detail": "baium sig=b'CryTek\\x00\\x00' ver=0x745 | ref ver=0x745"
+ },
+ {
+  "section": "chr",
+  "check": "MtlName structure",
+  "status": "PASS",
+  "detail": "baium=[{'id': 4, 'matType': '0x1', 'name': 'baium_statue', 'phys': '0x1000', 'kids': [5]}, {'id': 5, 'matType': '0x12', 'name': 'baium_statue', 'phys': '0xffffffff', 'kids': []}] | ref=[{'id': 4, 'matType': '0x1', 'name': 'juggernaut_warrior', 'phys': '0x1000', 'kids': [5]}, {'id': 5, 'matType': '0x12', 'name': 'juggernaut_warrior', 'phys': '0xffffffff', 'kids': []}]"
+ },
+ {
+  "section": "chr",
+  "check": "Node references (ObjectNodeID->Mesh, MaterialID->MtlName)",
+  "status": "PASS",
+  "detail": "baium={'name': 'baium_statue', 'ObjectNodeID': 36, 'ParentNodeID': -1, 'NumChildren': 0, 'MaterialID': 4, 'size': 220} | ref={'name': 'juggernaut_warrior', 'ObjectNodeID': 36, 'ParentNodeID': -1, 'NumChildren': 0, 'MaterialID': 4, 'size': 220}"
+ },
+ {
+  "section": "chr",
+  "check": "MeshSubsets contiguous + cover all indices",
+  "status": "PASS",
+  "detail": "baium flags=2 subsets=[{'FirstIndex': 0, 'NumIndices': 12714, 'FirstVertex': 0, 'NumVertices': 2637, 'MatID': 0}, {'FirstIndex': 12714, 'NumIndices': 7314, 'FirstVertex': 2637, 'NumVertices': 1672, 'MatID': 1}] NumIdx=20028 | ref flags=2 nsub=1 (ref is single-material; baium 2-material is the intended difference)"
+ },
+ {
+  "section": "chr",
+  "check": "subset MatIDs within .mtl sub-material range",
+  "status": "PASS",
+  "detail": "MatIDs=[0, 1] (0-based -> SubMtl1/SubMtl2; reference convention MatID=0 for its single sub-material)"
+ },
+ {
+  "section": "chr",
+  "check": "bone names valid (<=47 chars, non-empty)",
+  "status": "PASS",
+  "detail": "205/205"
+ },
+ {
+  "section": "chr",
+  "check": "bone crc32(name)@+208 (reference convention)",
+  "status": "PASS",
+  "detail": "205/205 (reference: 112/112)"
+ },
+ {
+  "section": "chr",
+  "check": "B2W rotation orthogonality ALL bones",
+  "status": "PASS",
+  "detail": "205/205 orthogonal (err<1e-3); reference bone0 err~1e-6"
+ },
+ {
+  "section": "chr",
+  "check": "hierarchy: single root + ochild resolves (relative-parent convention)",
+  "status": "PASS",
+  "detail": "roots=[0]; children-linked=152/152"
+ },
+ {
+  "section": "chr",
+  "check": "IntSkinVertices weight sums == 1",
+  "status": "PASS",
+  "detail": "4309/4309 ok, zero-weight rows=0"
+ },
+ {
+  "section": "chr",
+  "check": "Mesh MinBound/MaxBound == vertex bounds",
+  "status": "PASS",
+  "detail": "mesh=[-0.913, -0.411, -0.609]..[0.913, 2.669, 3.472] verts=[-0.913, -0.411, -0.609]..[0.913, 2.669, 3.472] (nv=4309)"
+ },
+ {
+  "section": "pak",
+  "check": "client-global dependencies exist in game_pak",
+  "status": "PASS",
+  "detail": "{'game/textures/cubemaps/sunol_cubemap.dds': True, 'game/objects/characters/monster/juggernaut/juggernaut_warrior/juggernaut_warrior.cdf': True, 'game/objects/characters/monster/juggernaut/juggernaut_warrior/juggernaut_warrior.chr': True, 'game/objects/characters/monster/juggernaut/juggernaut_warrior/juggernaut_warrior.mtl': True}"
+ },
+ {
+  "section": "pak",
+  "check": "baium_statue entries pre-existing?",
+  "status": "INFO",
+  "detail": "0 found (server game_pak was RESTORED to pre-install state: none)"
+ }
+]

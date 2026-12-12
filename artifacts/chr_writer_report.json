@@ -1,0 +1,177 @@
+{
+ "out": "/home/archeage/AAemu/lineage/baium/chr_test/baium_statue.chr",
+ "size": 603511,
+ "nv": 4309,
+ "ni": 20028,
+ "tris": 6676,
+ "bones": 205,
+ "bone_roots": [
+  "Bip01"
+ ],
+ "materials": 2,
+ "used_bones": 149,
+ "bounds_chr": {
+  "min": [
+   -0.913,
+   -0.411,
+   -0.609
+  ],
+  "max": [
+   0.913,
+   2.669,
+   3.472
+  ]
+ },
+ "chunks": [
+  {
+   "id": 0,
+   "type": "0xcccc0013",
+   "ver": "0x0",
+   "off": 444,
+   "size": 89
+  },
+  {
+   "id": 2,
+   "type": "0xcccc000e",
+   "ver": "0x918",
+   "off": 533,
+   "size": 68
+  },
+  {
+   "id": 4,
+   "type": "0xcccc0014",
+   "ver": "0x800",
+   "off": 601,
+   "size": 424
+  },
+  {
+   "id": 5,
+   "type": "0xcccc0014",
+   "ver": "0x800",
+   "off": 1025,
+   "size": 424
+  },
+  {
+   "id": 21,
+   "type": "0xacdc0000",
+   "ver": "0x801",
+   "off": 1449,
+   "size": 66468
+  },
+  {
+   "id": 22,
+   "type": "0xacdc0001",
+   "ver": "0x800",
+   "off": 67917,
+   "size": 31208
+  },
+  {
+   "id": 23,
+   "type": "0xacdc0003",
+   "ver": "0x801",
+   "off": 99125,
+   "size": 570
+  },
+  {
+   "id": 24,
+   "type": "0xacdc0002",
+   "ver": "0x801",
+   "off": 99695,
+   "size": 20
+  },
+  {
+   "id": 25,
+   "type": "0xacdc0005",
+   "ver": "0x801",
+   "off": 99715,
+   "size": 172408
+  },
+  {
+   "id": 26,
+   "type": "0xacdc0004",
+   "ver": "0x800",
+   "off": 272123,
+   "size": 40072
+  },
+  {
+   "id": 27,
+   "type": "0xacdc0006",
+   "ver": "0x800",
+   "off": 312195,
+   "size": 8634
+  },
+  {
+   "id": 28,
+   "type": "0xcccc0015",
+   "ver": "0x1",
+   "off": 320829,
+   "size": 180
+  },
+  {
+   "id": 29,
+   "type": "0xcccc0017",
+   "ver": "0x800",
+   "off": 321009,
+   "size": 406
+  },
+  {
+   "id": 30,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 321415,
+   "size": 51748
+  },
+  {
+   "id": 31,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 373163,
+   "size": 51748
+  },
+  {
+   "id": 32,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 424911,
+   "size": 34512
+  },
+  {
+   "id": 33,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 459423,
+   "size": 40096
+  },
+  {
+   "id": 34,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 499519,
+   "size": 68984
+  },
+  {
+   "id": 35,
+   "type": "0xcccc0016",
+   "ver": "0x800",
+   "off": 568503,
+   "size": 34512
+  },
+  {
+   "id": 36,
+   "type": "0xcccc0000",
+   "ver": "0x800",
+   "off": 603015,
+   "size": 276
+  },
+  {
+   "id": 37,
+   "type": "0xcccc000b",
+   "ver": "0x823",
+   "off": 603291,
+   "size": 220
+  }
+ ],
+ "omitted": [
+  "PhysicalProxies (id23, opaque, converter ignores)"
+ ]
+}

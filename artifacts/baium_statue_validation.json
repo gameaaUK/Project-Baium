@@ -1,0 +1,206 @@
+{
+ "source_gltf": "/home/archeage/AAemu/lineage/baium/umodel_export/baium_npc_m00.gltf",
+ "checks": {
+  "import": {
+   "objects": 3,
+   "meshes": 2,
+   "armatures": 1,
+   "names": [
+    "baium_npc_m00",
+    "baium_npc_m00.001",
+    "Icosphere"
+   ],
+   "strays_removed": [
+    "Icosphere"
+   ]
+  },
+  "mesh count == 1": {
+   "pass": true,
+   "detail": "1 mesh object(s)"
+  },
+  "armature present": {
+   "pass": true,
+   "detail": "1 armature(s)"
+  },
+  "vertex count": {
+   "pass": true,
+   "detail": "4309 verts (expect 4309 = 2637+1672 wedges)"
+  },
+  "triangle count": {
+   "pass": true,
+   "detail": "6676 tris (expect 6676 = 4238+2438)"
+  },
+  "UV channel": {
+   "pass": true,
+   "detail": "uv_layers=['UVMap']"
+  },
+  "material slots": {
+   "pass": true,
+   "detail": "slots=['dummy_material_0', 'dummy_material_1']"
+  },
+  "bone count": {
+   "pass": true,
+   "detail": "205 bones (expect 205)"
+  },
+  "armature modifier": {
+   "pass": true,
+   "detail": "modifiers=['ARMATURE']"
+  },
+  "vertex groups bound to bones": {
+   "pass": true,
+   "detail": "205 vertex groups, unbound=[]"
+  },
+  "skin weights sum to 1": {
+   "pass": true,
+   "detail": "0/4309 rows deviate >0.02"
+  },
+  "bbox": {
+   "min": [
+    -0.913,
+    -0.411,
+    -0.609
+   ],
+   "max": [
+    0.913,
+    2.669,
+    3.472
+   ]
+  },
+  "orientation Z-up upright": {
+   "pass": true,
+   "detail": "dims(X,Y,Z)=[1.825, 3.08, 4.081], tallest axis=Z"
+  },
+  "height plausible (3..10 units)": {
+   "pass": true,
+   "detail": "height=4.081"
+  },
+  "no dangling face refs": {
+   "pass": true,
+   "detail": "0 bad polygons"
+  },
+  "stone textures exist": {
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  "materials_restored": {
+   "old": [
+    "dummy_material_0",
+    "dummy_material_1"
+   ],
+   "new": [
+    "baium_statue_t00",
+    "baium_statue_t01"
+   ],
+   "mapping": "prim0/slot0(baium_t00 section, FirstIndex=0)<-baium_npc_t00.png; prim1/slot1(baium_t01 section, FirstIndex=12714)<-baium_npc_t01.png"
+  },
+  "material slots reassigned": {
+   "pass": true,
+   "detail": "['baium_statue_t00', 'baium_statue_t01']"
+  },
+  "4-view textured renders": {
+   "pass": true,
+   "detail": "{'front': True, 'back': True, 'left': True, 'right': True}"
+  },
+  "skeleton render": {
+   "pass": true,
+   "detail": ""
+  },
+  "UV layout data export": {
+   "pass": true,
+   "detail": "6676 UV triangles dumped"
+  },
+  "GLB export": {
+   "pass": true,
+   "detail": "size=2471728"
+  },
+  "BLEND export": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "verts": 4309,
+  "tris": 6676,
+  "bones": 205,
+  "bbox": {
+   "min": [
+    -0.913,
+    -0.411,
+    -0.609
+   ],
+   "max": [
+    0.913,
+    2.669,
+    3.472
+   ]
+  },
+  "dims": [
+   1.825,
+   3.08,
+   4.081
+  ],
+  "uv_layers": [
+   "UVMap"
+  ],
+  "vertex_groups": 205
+ },
+ "phase": "11A/11B/11C complete",
+ "reopen_checks": {
+  "glb": {
+   "meshes": 1,
+   "primitives": 2,
+   "verts": 4320,
+   "tris": 6676,
+   "bones": 205,
+   "materials": [
+    "baium_statue_t00",
+    "baium_statue_t01"
+   ],
+   "embedded_images": [
+    "baium_npc_t00",
+    "baium_npc_t01"
+   ],
+   "note": "reimported clean via Blender glTF importer; Icosphere seen on import is an importer artifact, not in GLB JSON (1 mesh, 2 prims, 207 nodes)"
+  },
+  "blend": {
+   "meshes": 1,
+   "verts": 4309,
+   "bones": 205,
+   "armature_modifier": true,
+   "materials": [
+    "baium_statue_t00",
+    "baium_statue_t01"
+   ],
+   "images_packed": true
+  },
+  "html_preview": {
+   "opened_in": "chromium 1208 (playwright-core, swiftshader)",
+   "page_errors": 0,
+   "canvas": true,
+   "rendered_content_frac": 0.152,
+   "note": "statue visible: dark-grey pixels on scene bg, 0 JS errors"
+  }
+ },
+ "artifacts": {
+  "COMPATIBILITY_MATRIX.md": 7091,
+  "baium_statue.blend": 1633802,
+  "baium_statue.blend1": 1626982,
+  "baium_statue.glb": 2471728,
+  "baium_statue_back.png": 762767,
+  "baium_statue_front.png": 816524,
+  "baium_statue_left.png": 839311,
+  "baium_statue_preview.html": 4063676,
+  "baium_statue_right.png": 831922,
+  "baium_statue_skeleton.png": 550457,
+  "baium_statue_uv.png": 131314,
+  "baium_statue_uv_data.json": 864260,
+  "baium_statue_validation.json": 2813,
+  "baium_statue_wireframe.png": 1089863,
+  "make_preview_html.py": 5421,
+  "phase11a_validate_gltf.py": 11158,
+  "statue_blender.py": 12725,
+  "uv_layout_render.py": 1550
+ }
+}
