@@ -1,0 +1,122 @@
+<BoneLOD>
+ <!-- lod distance table :
+      lod -1 : never   : link bone(no-animation)
+      lod 0 : ~ 15.00m
+      lod 1 : ~ 22.50m
+      lod 2 : ~ 33.75m
+      lod 3 : ~ 50.63m
+      lod 4 : ~ 75.94m
+      lod 5 : ~ 113.91m
+      lod 6 : ~ 170.86m
+      lod 7 : ~ 256.29m
+ -->
+ <Category name="biped">
+  <LodData NodeName="Bip01 Footsteps" LodMask="-1"/>
+  <LodData NodeName="Bip01 Head" LodMask="5"/>
+  <LodData NodeName="Bip01 L Calf" LodMask="4"/>
+  <LodData NodeName="Bip01 L Clavicle" LodMask="8"/>
+  <LodData NodeName="Bip01 L Finger0" LodMask="2"/>
+  <LodData NodeName="Bip01 L Finger01" LodMask="0"/>
+  <LodData NodeName="Bip01 L Finger1" LodMask="2"/>
+  <LodData NodeName="Bip01 L Finger11" LodMask="1"/>
+  <LodData NodeName="Bip01 L Finger2" LodMask="2"/>
+  <LodData NodeName="Bip01 L Finger21" LodMask="1"/>
+  <LodData NodeName="Bip01 L Foot" LodMask="4"/>
+  <LodData NodeName="Bip01 L Forearm" LodMask="7"/>
+  <LodData NodeName="Bip01 L Hand" LodMask="6"/>
+  <LodData NodeName="Bip01 L Thigh" LodMask="5"/>
+  <LodData NodeName="Bip01 L Toe0" LodMask="1"/>
+  <LodData NodeName="Bip01 L Toe01" LodMask="0"/>
+  <LodData NodeName="Bip01 L Toe1" LodMask="2"/>
+  <LodData NodeName="Bip01 L Toe11" LodMask="0"/>
+  <LodData NodeName="Bip01 L Toe2" LodMask="1"/>
+  <LodData NodeName="Bip01 L Toe21" LodMask="0"/>
+  <LodData NodeName="Bip01 L UpperArm" LodMask="7"/>
+  <LodData NodeName="Bip01 Neck" LodMask="8"/>
+  <LodData NodeName="Bip01 Pelvis" LodMask="8"/>
+  <LodData NodeName="Bip01 R Calf" LodMask="4"/>
+  <LodData NodeName="Bip01 R Clavicle" LodMask="8"/>
+  <LodData NodeName="Bip01 R Finger0" LodMask="2"/>
+  <LodData NodeName="Bip01 R Finger01" LodMask="0"/>
+  <LodData NodeName="Bip01 R Finger1" LodMask="2"/>
+  <LodData NodeName="Bip01 R Finger11" LodMask="1"/>
+  <LodData NodeName="Bip01 R Finger2" LodMask="2"/>
+  <LodData NodeName="Bip01 R Finger21" LodMask="1"/>
+  <LodData NodeName="Bip01 R Foot" LodMask="4"/>
+  <LodData NodeName="Bip01 R Forearm" LodMask="7"/>
+  <LodData NodeName="Bip01 R Hand" LodMask="6"/>
+  <LodData NodeName="Bip01 R Thigh" LodMask="5"/>
+  <LodData NodeName="Bip01 R Toe0" LodMask="1"/>
+  <LodData NodeName="Bip01 R Toe01" LodMask="0"/>
+  <LodData NodeName="Bip01 R Toe1" LodMask="2"/>
+  <LodData NodeName="Bip01 R Toe11" LodMask="0"/>
+  <LodData NodeName="Bip01 R Toe2" LodMask="1"/>
+  <LodData NodeName="Bip01 R Toe21" LodMask="0"/>
+  <LodData NodeName="Bip01 R UpperArm" LodMask="7"/>
+  <LodData NodeName="Bip01 Spine" LodMask="8"/>
+  <LodData NodeName="Bip01 Spine1" LodMask="8"/>
+  <LodData NodeName="Bip01" LodMask="8"/>
+ </Category>
+ <Category name="bone">
+  <LodData NodeName="Bip01 Hit" LodMask="8"/>
+  <LodData NodeName="Bip01 L Heel" LodMask="-1"/>
+  <LodData NodeName="Bip01 L Toe0Nub" LodMask="-1"/>
+  <LodData NodeName="Bip01 R Heel" LodMask="-1"/>
+  <LodData NodeName="Bip01 R Toe0Nub" LodMask="-1"/>
+  <LodData NodeName="Bip01 Spine0" LodMask="8"/>
+  <LodData NodeName="bone_Spine1_iron_c1" LodMask="6"/>
+  <LodData NodeName="bone_Spine1_iron_c10" LodMask="0"/>
+  <LodData NodeName="bone_Spine1_iron_c2" LodMask="5"/>
+  <LodData NodeName="bone_Spine1_iron_c3" LodMask="5"/>
+  <LodData NodeName="bone_Spine1_iron_c4" LodMask="5"/>
+  <LodData NodeName="bone_Spine1_iron_c5" LodMask="4"/>
+  <LodData NodeName="bone_Spine1_iron_c6" LodMask="4"/>
+  <LodData NodeName="bone_Spine1_iron_c7" LodMask="3"/>
+  <LodData NodeName="bone_Spine1_iron_c8" LodMask="2"/>
+  <LodData NodeName="bone_Spine1_iron_c9" LodMask="1"/>
+  <LodData NodeName="bone_Spine1_iron_ft1" LodMask="4"/>
+  <LodData NodeName="bone_Spine1_iron_ft2" LodMask="3"/>
+  <LodData NodeName="bone_Spine_kyte_c1" LodMask="5"/>
+  <LodData NodeName="bone_Spine_kyte_c2" LodMask="5"/>
+  <LodData NodeName="bone_Spine_kyte_c3" LodMask="5"/>
+  <LodData NodeName="bone_Spine_kyte_c4" LodMask="0"/>
+  <LodData NodeName="bone_arm_corselet_lt1" LodMask="2"/>
+  <LodData NodeName="bone_arm_corselet_rt1" LodMask="2"/>
+  <LodData NodeName="bone_arm_iron_lt1" LodMask="6"/>
+  <LodData NodeName="bone_arm_iron_lt10" LodMask="3"/>
+  <LodData NodeName="bone_arm_iron_lt2" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_lt3" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_lt4" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_lt5" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_lt6" LodMask="4"/>
+  <LodData NodeName="bone_arm_iron_lt7" LodMask="4"/>
+  <LodData NodeName="bone_arm_iron_lt8" LodMask="3"/>
+  <LodData NodeName="bone_arm_iron_lt9" LodMask="3"/>
+  <LodData NodeName="bone_arm_iron_rt1" LodMask="6"/>
+  <LodData NodeName="bone_arm_iron_rt10" LodMask="3"/>
+  <LodData NodeName="bone_arm_iron_rt2" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_rt3" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_rt4" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_rt5" LodMask="5"/>
+  <LodData NodeName="bone_arm_iron_rt6" LodMask="4"/>
+  <LodData NodeName="bone_arm_iron_rt7" LodMask="4"/>
+  <LodData NodeName="bone_arm_iron_rt8" LodMask="3"/>
+  <LodData NodeName="bone_arm_iron_rt9" LodMask="3"/>
+  <LodData NodeName="bone_pelvis_skirt_c1" LodMask="2"/>
+  <LodData NodeName="bone_pelvis_skirt_lt1" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_lt2" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_lt3" LodMask="3"/>
+  <LodData NodeName="bone_pelvis_skirt_lt4" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_lt5" LodMask="2"/>
+  <LodData NodeName="bone_pelvis_skirt_rt1" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_rt2" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_rt3" LodMask="3"/>
+  <LodData NodeName="bone_pelvis_skirt_rt4" LodMask="4"/>
+  <LodData NodeName="bone_pelvis_skirt_rt5" LodMask="2"/>
+  <LodData NodeName="eye_center_bone01" LodMask="0"/>
+  <LodData NodeName="eye_left_bone" LodMask="0"/>
+  <LodData NodeName="eye_right_bone" LodMask="0"/>
+  <LodData NodeName="item_hand_l" LodMask="6"/>
+  <LodData NodeName="item_hand_r" LodMask="6"/>
+ </Category>
+</BoneLOD>

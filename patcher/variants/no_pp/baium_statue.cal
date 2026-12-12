@@ -1,0 +1,10 @@
+#filepath = animations\monster\juggernaut_warrior
+
+$AnimEventDatabase = animations\monster\juggernaut_warrior\event_database.animevents
+$SoundEventDatabase = animations\monster\juggernaut_warrior\sound_event_database.animevents
+$TracksDBH         = animations\monster\juggernaut_warrior\juggernaut_warrior.dbh
+
+$Include = objects\characters\global_monster.cal
+$Include = objects\characters\global_monster_weapon.cal
+
+

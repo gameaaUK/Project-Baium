@@ -314,6 +314,7 @@ def run_db(client_dir):
 def main():
     p = argparse.ArgumentParser(add_help=True)
     p.add_argument("--client")
+    p.add_argument("--assets", help="alternative flat asset dir (e.g. variants\\no_cal) — for crash bisection")
     p.add_argument("--status", action="store_true")
     p.add_argument("--rollback", action="store_true")
     p.add_argument("--offline", action="store_true")
@@ -354,7 +355,12 @@ def main():
                 log(f"status: {t} {i}: {'PRESENT' if r else 'ABSENT'}")
         summary(0)
 
-    ok1 = sync_pak(pak, ASSETS_DIR, ENTRY_PREFIX, STATE_DIR)
+    assets = os.path.abspath(a.assets) if a.assets else ASSETS_DIR
+    if a.assets and not os.path.isdir(assets):
+        log(f"--assets dir not found: {assets}", False)
+        summary(1)
+    log(f"asset set: {assets}")
+    ok1 = sync_pak(pak, assets, ENTRY_PREFIX, STATE_DIR)
     ok2 = run_db(client)
     summary(0 if (ok1 and ok2) else 1)
 
