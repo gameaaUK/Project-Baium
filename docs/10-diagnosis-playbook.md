@@ -22,7 +22,7 @@ grep -E "LoadStats|missing_templates|ERROR" /home/archeage/AAemu/logs/game.log |
 # healthy: main_world LoadStats { npc_entries: 26464, npc_missing_templates: 0 }
 ```
 
-If `npc_missing_templates: 0` and no errors during the client's session window, **the server did its job** — the fault is client-side (A–F above). Known harmless noise: `OnSpawn skill 15533 has no template`, item-container errors. Session windows are identifiable by connect/disconnect pairs from the client IP (e.g. 192.168.8.187).
+If `npc_missing_templates: 0` and no errors during the client's session window, **the server did its job** — the fault is client-side (A–F above). Known harmless noise: `OnSpawn skill 15533 has no template`, item-container errors. Session windows are identifiable by connect/disconnect pairs from the client IP (e.g. 192.168.8.x).
 
 ## Case study 1 — "client crashes when Selmo is inside the ball" (RESOLVED)
 
