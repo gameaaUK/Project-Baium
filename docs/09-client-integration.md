@@ -2,6 +2,22 @@
 
 Everything needed to take the reconstructed character into the actual ArcheAge 1.2 client and server — reversibly.
 
+## Auto-Patcher (the double-click path — preferred)
+
+`patcher/BaiumPatcher.cmd` (also distributed via this repo's `patcher/` folder — it self-updates from `raw.githubusercontent.com/gameaaUK/Project-Baium/main/patcher/`) does everything in one run, idempotently:
+
+1. self-updates its own files from the repo (skip with `--offline`; graceful when offline),
+2. verifies the 8 bundled assets against `MANIFEST.txt`,
+3. syncs the 8 files into `<client>\game_pak` via a unified tail rebuild — handles pristine, an old 6-file install, and any previous patcher version (stale `baium_statue` entries are dropped from the FAT, their data orphaned harmlessly); pre-patch tail snapshot kept in `state\` for `--rollback`,
+4. applies the DB migration (v2, idempotent) to `<client>\game\db\compact.sqlite3`,
+5. prints a PASS/FAIL report and logs to `patch_log.txt`.
+
+Client dir: `--client` > `client_path.txt` > `$BAUM_CLIENT` > `D:\SSH Archeage\AA1.2_client\ArcheAge_1.2` (prompted + saved once if missing). Modes: `--status` (inspect, change nothing), `--rollback` (undo last pak change), `--offline`.
+
+Tested end-to-end (2026-12-12, real server game_pak + pristine official client DB): pristine patch (8 entries, fileCount 218068→218076, verify 8/8), idempotent re-run (UP-TO-DATE fast path), rollback (tail_identical), **old-6-file state → dropped 6 + added 8** (fileCount 218074→218076, verify 8/8), self-update download path (file:// fake repo, VERSION refreshed). Requires Python 3 + `cryptography`/`pycryptodome` on the client machine.
+
+The manual path below remains valid and is what the patcher automates.
+
 ## The test package (8 files, client-relevant)
 
 ```

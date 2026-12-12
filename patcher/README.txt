@@ -1,0 +1,34 @@
+BAIUM AUTO-PATCHER — how to use
+===============================
+
+DOUBLE-CLICK:  BaiumPatcher.cmd
+
+That's it. One run does everything, idempotently:
+  1. self-updates its own files from the public repo (skip: add --offline)
+  2. verifies the 8 bundled client assets (md5)
+  3. syncs them into <client>\game_pak (handles pristine, old 6-file, and
+     any previous patcher state — no manual restore needed)
+  4. applies the DB migration to <client>\game\db\compact.sqlite3
+     (bootstraps npc 8000012 from shipped 1310 if absent; adds 8000013)
+  5. prints a PASS/FAIL report and logs to patch_log.txt
+
+Then RESTART THE CLIENT and test in-game:
+  /spawn npc 8000012   (control — should render the juggernaut)
+  /spawn npc 8000013   (the statue test)
+
+Client directory: auto-detected from
+  D:\SSH Archeage\AA1.2_client\ArcheAge_1.2
+otherwise you are prompted once and the answer is saved to client_path.txt
+(next to this file). You can also edit client_path.txt by hand or set the
+BAUM_CLIENT environment variable.
+
+Other modes (run from a console):
+  BaiumPatcher.cmd --status      show pak entries + db rows, change nothing
+  BaiumPatcher.cmd --rollback    undo the last pak change (state\ snapshot)
+  BaiumPatcher.cmd --offline     skip the self-update check
+
+Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
+needs AES). Same python you already used for migrate_baium_statue_db.py.
+
+Do not delete: assets\ (the 8 files), state\ (rollback snapshots),
+MANIFEST.txt, VERSION.

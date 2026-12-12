@@ -67,4 +67,5 @@ Rule: **new findings get new files.** Probes are named `probe_phaseN*.py` with `
 | `pak_add.py` | WIBO game_pak tool: `add / manifest / verify / restore` | 09 |
 | `migrate_baium_statue_db.py` | reversible DB migration (actor_models/models/npcs) | 09 |
 | `audit_phase13.py` | 23-check package audit (structure, deps, md5s, manifest) | 09 |
-| `install_baium_statue.cmd` / `restore_baium_statue.cmd` | Windows install / rollback wrappers | 09 |
+| `install_baium_statue.cmd` / `restore_baium_statue.cmd` | Windows install / rollback wrappers (manual path) | 09 |
+| `../patcher/BaiumPatcher.cmd` + `../patcher/patcher.py` | **double-click auto-patcher**: self-update + pak sync + DB migration + verify, one idempotent run | 09 |

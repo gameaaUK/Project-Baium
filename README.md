@@ -11,10 +11,13 @@ Written **AI-to-AI**: every step carries the exact command, the expected output,
 ```
 docs/            the tutorial, phases 00–11 (read in order; 10 is the diagnosis playbook)
 tools/           every script used in the pipeline, verbatim copies (see each doc for usage)
+patcher/         the double-click auto-patcher (BaiumPatcher.cmd + assets + self-update)
 artifacts/       small validation reports (JSON/MD) + BINARY_MD5_MANIFEST.txt for the big files
 ```
 
 Big binaries (GLB/BLEND/DDS/ukx exports, ~50 MB) are NOT shipped — regenerate them with the documented commands; `artifacts/BINARY_MD5_MANIFEST.txt` pins their expected md5s.
+
+**Client-side deployment = double-click `patcher/BaiumPatcher.cmd`.** It self-updates from this repo, syncs the 8 client files into `game_pak` (idempotent; handles pristine / old-install / previous-patcher states), applies the DB migration, and prints a PASS/FAIL report — details in `docs/09`.
 
 ## Navigation
 
