@@ -1,10 +1,14 @@
-# 14 — NPC 8000016: interactive stone → awakened boss (DESIGN, not built yet)
+# 14 — NPC 8000016: interactive stone → awakened boss (design + gate A0)
 
-Status: **design only**. Nothing in this document is applied to the server DB or
-the patcher yet. Gates A0–A3 below are the build order once the design is
-approved. Per the standing stop rule: 8000012/8000013/8000014/8000015 stay
-untouched, and the animated form (gate B) stays parked until the static chain
-is confirmed.
+Status: **gate A0 BUILT + server-applied (2026-12-13, patcher v1.5.10)** —
+NPC 8000016 'BaiumDormantStone' is registered on the server DB (independent
+chain: npcs 8000016 → models/prefab 8000013 → baium_stone.cgf, inert ai 25 /
+passive; copy-tested apply ×2 + isolated rollback). Client test pending
+(`/spawn npc 8000016` → expect the grey motionless stone). Gates A1–A3 and
+everything else in this document are **design only** — nothing else applied.
+Per the standing stop rule: 8000012/8000013/8000014/8000015 stay untouched,
+and the animated form (gate B) stays parked until the static chain is
+confirmed.
 
 ## 1. Goal (operator's words, 2026-12-13)
 

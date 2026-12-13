@@ -56,8 +56,11 @@ chains), so launcher-sync players get the same working client. What remains:
 2. **NPC 8000016 — interactive stone → awakened boss**: the design of record is
    `14-interactive-stone-awakening.md` (evidence base, build gates A0–A3, and
    open questions Q1–Q4: the "3 stars" mapping, the stone's world position,
-   the two-template entity replacement, boss disposition/loot). Build starts
-   on operator approval; nothing from `14` is applied yet.
+   the two-template entity replacement, boss disposition/loot). **Gate A0 is
+   BUILT + server-applied (2026-12-13, patcher v1.5.10)**: npcs 8000016
+   'BaiumDormantStone' → models/prefab 8000013 → baium_stone.cgf, inert;
+   client test pending (`/spawn npc 8000016`). Gates A1–A3 start on operator
+   approval; nothing beyond A0 is applied.
 3. Animated awakened (8000013 `.chr`): PARKED per the user ("come back
    later") — deeper fault (.cdf/anim/skeleton layer). When revisited, the gate
    B procedure in `14` §4 applies (repoint 8000017's model chain at the fixed

@@ -208,3 +208,16 @@ MANIFEST.txt, VERSION.
   8000015, and an old v1.2.0 patcher showed neither. Manifest regenerated
   AFTER the edit this time; re-run the patcher (twice) and it self-updates
   cleanly.
+
+  v1.5.10 (2026-12-13): docs/14 GATE A0 -- interactive dormant stone.
+  New script register_baium_interactive_stone.py (hooked into
+  migrate_baium_statue_db.py apply/rollback) registers NPC 8000016
+  'BaiumDormantStone' -> models/prefab 8000013 -> baium_stone.cgf: an
+  INDEPENDENT chain (own ids, nothing reused), inert ai 25 'dummy' /
+  aggression 'f' -- the same rendering guarantee 8000014 already proved.
+  NO asset changes (baium_stone.cgf already ships); DB-only. Server DB
+  applied 2026-12-13 (copy-tested: apply x2 idempotent, rollback isolated).
+  CLIENT TEST: patcher (twice) -> restart client -> /spawn npc 8000016
+  (expect a grey, motionless stone exactly like 8000014). The interaction
+  trigger (stone -> awakened boss swap) is gate A1 and later -- see
+  docs/14-interactive-stone-awakening.md; not part of this version.
