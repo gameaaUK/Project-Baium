@@ -80,8 +80,40 @@ CRASH LOG (double-click):  BaiumCrashLog.cmd
     --log <path>  use a specific log file (skip the search)
     --lines N     context lines before the crash (default 40)
 
+BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
+  patcher's db step.  Baium is being split into two visual states: a DORMANT
+  stone statue and a LIVE animated boss.  The live .chr crashes this client
+  (205-bone L2 skeleton vs the ArcheAge biped convention), so the dormant
+  stone ships FIRST as a static PrefabModel -- no skeleton, skinning, .cal or
+  animation graph anywhere in its path.
+
+  NPC 8000014 "BaiumStone" is a PrefabModel (the same path stock fences and
+  lootboxes use), NOT an ActorModel:
+    npcs 8000014 -> models 8000011 (sub_type PrefabModel)
+      -> prefab_models / prefab_elements 8000011
+         file_path = cgf://objects/characters/monster/baium/baium_statue/baium_stone.cgf
+  register_baium_stone.py builds that chain (it clones npc 8000013 so the stone
+  keeps Baium's scale/faction/AI; every id is NEW -- 8000012/8000013 and all
+  juggernaut records are untouched).  The patcher runs it from inside
+  migrate_baium_statue_db.py, so an ordinary BaiumPatcher.cmd registers it.
+  Rollback: register_baium_stone.py --rollback (deletes just those 4 rows).
+
+  baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
+  skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
+  zeroed -- same silhouette, materials and textures, but static.  Its MtlName
+  chunks reference "baium_statue", so it resolves baium_statue.mtl plus the
+  baium_statue_df/sp/ddn.dds textures; baium_stone.mtl is a same-named copy
+  kept as belt-and-braces in case the client keys materials off the .cgf name.
+
+  TEST: run BaiumPatcher.cmd (self-updates, packs the stone assets, registers
+  npc 8000014), then in game:  /spawn npc 8000014
+    renders, no crash   -> the static path works; the crash is confined to the
+                           .chr animation/skeleton chain (next: the boss).
+    still crashes       -> the crash is in the shared geometry/materials.
+    white / no textures -> material resolution (.mtl / .dds paths).
+
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 
-Do not delete: assets\ (the 8 files), state\ (rollback snapshots),
+Do not delete: assets\ (the 10 files), state\ (rollback snapshots),
 MANIFEST.txt, VERSION.
