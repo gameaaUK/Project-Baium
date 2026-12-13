@@ -1,6 +1,6 @@
 # Project Baium — Lineage 2 → ArcheAge character reconstruction
 
-**Status: Phase 13b** (2026-12-12). Fixed client package (PhysicalProxies `.chr` + `.cal` + `.bonelodxml`) is built and server-verified (audit 23 PASS / 0 FAIL, pak cycle `VERIFY_OK`). **Awaiting: Windows client reinstall + in-client render test.**
+**Status: Phase 14b** (2026-12-13). The **STATIC stone is CONFIRMED WORKING**: NPC 8000014 (PrefabModel — no actor_models, no animation graph) renders in the real client with NO CRASH ("YES FINALLY i see it and NO CRASH", 2026-12-13 ~15:4x UTC). Full record + get-it-working guide: `docs/13`. Patcher v1.5.4 (head fc63139) carries the fixed `.cgf` (MeshSubsets stock-layout crash fix, v1.5.3) + the inert-AI registration (v1.5.2) + the manifest ordering fix (v1.5.4). The `.chr` statue test (8000013) still crashes, but its root cause is now believed to be the same MeshSubsets defect (`docs/13` §7) — that is the FIRST lead for the awakened boss, which is NOT started yet.
 
 This repo is the complete, tutorial-style record of reconstructing the original **dormant stone Baium** (Lineage 2 NPC 29025) from UE2.5 Lineage 2 `.ukx` packages and installing it into the **ArcheAge 1.2 (CryEngine)** client as a testable character.
 
@@ -9,7 +9,7 @@ Written **AI-to-AI**: every step carries the exact command, the expected output,
 ## Repo map
 
 ```
-docs/            the tutorial, phases 00–12 (12 = fresh-install runbook; 10 = diagnosis playbook)
+docs/            the tutorial, phases 00–13 (12 = fresh-install runbook; 13 = static-stone get-it-working; 10 = diagnosis playbook)
 tools/           every script used in the pipeline, verbatim copies (see each doc for usage)
 patcher/         the double-click auto-patcher + restore (BaiumPatcher.cmd / BaiumRestore.cmd, assets, self-update)
 data/            baium_statue.glb (chr_writer input) + umodel_export/ gltf+bin (baium, baium_npc, manadragora)
@@ -35,6 +35,7 @@ Big binaries (BLEND, umodel logs, ~20 MB) are NOT shipped — regenerate per the
 | `10-diagnosis-playbook.md` | Failure classes A–F; the yellow-ball and crash-when-inside case studies | Something renders wrong |
 | `11-status-and-next-steps.md` | PASS/FAIL/NOT TESTED table, open items, stage 2 plan, rollbacks | Resuming work |
 | `12-fresh-install-runbook.md` | New machine / fresh server / fresh client install; shipped-vs-missing matrix; verification checklist | First thing on any NEW machine |
+| `13-static-stone-prefabmodel.md` | The CONFIRMED-WORKING static stone: NPC 8000014 PrefabModel chain, assets + md5 pins, install (run the patcher TWICE), the MeshSubsets crash root cause + fix, AI/pacing fix, rollback map, troubleshooting | Getting/verifying the stone; planning the awakened boss |
 
 ## Standing rules (do not break)
 

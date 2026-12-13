@@ -1,6 +1,11 @@
 # 11 — Status, acceptance scoreboard, and next steps
 
-Snapshot: **2026-12-12, end of Phase 13b.**
+Snapshot: **2026-12-13, static stone CONFIRMED working (Phase 14).** The dormant-stone
+form (NPC 8000014, PrefabModel) renders in the real client with NO CRASH — full
+record in `13-static-stone-prefabmodel.md`. The `.chr` statue test (8000013) is
+superseded as the delivery vehicle: its crash plausibly shares the MeshSubsets
+defect the static stone exposed (13 §7) — the skeleton/anim-graph hypothesis is
+superseded. Patcher v1.5.4, repo head fc63139.
 
 ## Acceptance scoreboard (Phase 13 criteria)
 
@@ -18,11 +23,33 @@ Snapshot: **2026-12-12, end of Phase 13b.**
 | Pak install reversible + verified | **PASS** | add 8 → VERIFY_OK → restore byte-identical (md5 `7f77c6a8…`) |
 | DB migration both sides, idempotent, reversible | **PASS** | server applied (+backup); client applied by user; script idempotent |
 | Test NPC spawns server-side | **PASS** | `npc_missing_templates: 0`; user sees it in-world |
-| **Renders as stone Baium in the actual client** | **NOT TESTED** | awaiting: restore→install→client restart→`/spawn npc 8000013` |
-| Awakened asset (stage 2) | NOT TESTED | not started |
+| **Renders as stone Baium in the actual client** | **SUPERSEDED — the STATIC stone renders (Phase 14)** | the `.chr` (8000013) still crashes, but the static PrefabModel form (8000014) is CONFIRMED rendering 2026-12-13 — see the Phase-14 scoreboard below + `13` |
+| Awakened asset (stage 2) | NOT TESTED | not started; first lead = `13` §7 (MeshSubsets treatment for the `.chr`) |
 | Animations (wait-only for statue) | NOT TESTED | `.cal` currently points at juggernaut's anim assets (test shim) |
 
-## Immediate next action (one round-trip, one question)
+## Phase-14 scoreboard — static stone (NPC 8000014, PrefabModel), confirmed 2026-12-13
+
+| Criterion | Status | Evidence |
+|---|---|---|
+| Isolated registration chain, unique unused ids (npcs 8000014 / models 8000011 / prefab 8000011) | **PASS** | join check resolves to the `cgf://…baium_stone.cgf` path; 8000012/13 + all juggernaut records verified untouched; id maxima checked against both DBs |
+| No animation graph in the path (PrefabModel: no actor_models row) | **PASS** | chain verified: models.sub_type='PrefabModel' -> prefab_elements -> cgf:// ; 0 of 755 actor_models have a null graph, which is exactly why this path was chosen |
+| Static `.cgf` geometry (skeleton/skinning/BoneMap stripped) | **PASS** | `tools/make_baium_stone_cgf.py` + `cgf_probe.py`: 13 chunks tile, 13/13 embedded headers, Mesh pointer table consistent; converter GLB re-parse rc=0; md5 pins in `artifacts/static_stone_verification.md` |
+| Client render — no crash | **PASS** | 2026-12-13 ~15:4x UTC: `/spawn npc 8000014` renders; user: "YES FINALLY i see it and NO CRASH". (First test on the v1.5.2 `.cgf` crashed: 0xC0000005 page-aligned over-read — root cause = MeshSubsets hybrid chunk, fixed v1.5.3/6964adb; delivery blocked by the stale-manifest abort, fixed v1.5.4/fc63139 — see `13` §7-§8) |
+| No missing-asset errors | **PASS** | client Game.log silent on all 10 baium pak entries |
+| NPC remains motionless (inert AI) | **LIVE, user re-confirmation pending** | server DB: ai_file_id 25 'dummy' + aggression 'f' (backup `.bak-stone-ai-fix-20261213`); game restarted 14:30 UTC with the fix (start > DB mtime verified). The pacing bug was the cloned 'roaming' AI + the 1.0 m/s fallback — fixed v1.5.2/8db9c1a |
+| Correct statue geometry + grey-stone textures | **PASS (user: "i see it")**; fine-detail check pending | grey petrified look is intentional (L2 baium_npc_t00/t01) |
+| "BaiumStone" name tag renders | **PENDING** | an earlier "text didn't render" remark was never resolved; if the tag is missing it is a separate localized_texts/name issue |
+| Rollback reversible | **PASS** | `BaiumRestore.cmd` (pak tail + all rows) exercised live 2026-12-13 -> clean no-model baseline; `register_baium_stone.py --rollback` removes just the 4 stone rows; named DB backups on both fixes |
+
+## Immediate next action (2026-12-13)
+
+The static stone (8000014) is CONFIRMED — see `13-static-stone-prefabmodel.md`. What remains:
+
+1. User visual confirmations (13 §9): the stone stays COMPLETELY still (the inert AI is live server-side); fine-detail geometry/texture check; the "BaiumStone" name tag renders.
+2. Decide the stone's permanent world position, then add its `main_world/npc_spawns.json` entry — it is `/spawn`-only until then (the 8000013 entry sits commented out at X 9615 Y 10358; north = +Y).
+3. Awakened boss (stage 2): NOT started, per the stop rule. FIRST LEAD (13 §7): the Dec-12 `.chr` crashes plausibly share the MeshSubsets defect the static stone exposed — give the `.chr` the stock-layout/tail treatment FIRST; do NOT rebuild the skeleton on the old anim-graph assumption.
+
+<details>Historical — the 8000013 `.chr` round (superseded by the stone):
 
 **On any NEW machine, start with `12-fresh-install-runbook.md`** — it supersedes the manual steps below for fresh installs (client = double-click patcher; fresh server = migrate + `artifacts/canonical_baium_rows.sql`; re-derivation uses the shipped `data/baium_statue.glb`).
 
@@ -36,10 +63,13 @@ Interpretation:
 - Control renders, statue balls → fault isolated to our assets; next suspects in order: `.cdf` specifics (empty `AttachmentList`), client cache (F), then Event Viewer/log evidence.
 - Neither renders → client pipeline/DB issue (A/F): re-check client DB rows with the one-liner in `09`, verify the client is reading this `game_pak`, collect Event Viewer faulting module + exception code.
 
+(Outcome of that round: the `.chr` crashed in every variant — the fault was later traced to the MeshSubsets chunk hybrid, 13 §7.)
+</details>
+
 ## Stage 2 plan (after the statue renders)
 
 1. **Animations for the statue**: replace the juggernaut-anim `.cal` shim with a dedicated `baium_statue` animation set (source: `Baium_npc_anim`, ~10 KB wait-only, from `LineageNpcs.ukx`); requires exporting/importing L2 MeshAnimation → ArcheAge `.dbh`/`.animevents` (new sub-project; nothing built yet).
-2. **Awakened asset**: same geometry (already proven identical), awakened materials (`baium_t00/t01` + `_sp` masks used correctly this time), `Baium_anim` 19 combat animations, original boss appearance. Separate `models`/`actor_models` rows; NPC 8000012 integration only after both assets pass client tests.
+2. **Awakened asset**: same geometry (already proven identical), awakened materials (`baium_t00/t01` + `_sp` masks used correctly this time), `Baium_anim` 19 combat animations, original boss appearance. Separate `models`/`actor_models` rows; NPC 8000012 integration only after both assets pass client tests. FIRST LEAD (13 §7): apply the MeshSubsets crash fix to the `.chr` FIRST — match the juggernaut convention exactly (Flags=2 + bone array + 72B tail) or the stock Flags=0 layout; the Dec-12 "skeleton/anim-graph binding" hypothesis is superseded — do NOT rebuild the skeleton first.
 3. **Awakening sequence**: the reason for the two-assets-one-geometry architecture (`00`) — script the transition without duplicating reconstruction.
 4. **Live NPC integration** (final): point 8000012 (or a new NPC) at the awakened model; preserve boss AI (ai_file 13, aggression t, return_distance 50), spawn, aggro; reversible migration.
 

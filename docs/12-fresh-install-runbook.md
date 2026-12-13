@@ -1,12 +1,12 @@
 # 12 — Fresh-install runbook (new machine, new server, new client)
 
-This doc answers: *"fresh Ubuntu + fresh agent + fresh default AAEmu server + fresh default client — can the repo alone install the Baium NPCs?"* Mostly yes; the gaps found in that audit are fixed here and in `data/` + `artifacts/canonical_baium_rows.sql`. Read this first on any new machine.
+This doc answers: *"fresh Ubuntu + fresh agent + fresh default AAEmu server + fresh default client — can the repo alone install the Baium NPCs?"* Mostly yes; the gaps found in that audit are fixed here and in `data/` + `artifacts/canonical_baium_rows.sql`. Read this first on any new machine. **The confirmed-working static stone (NPC 8000014, PrefabModel) is documented in `13-static-stone-prefabmodel.md`** — install it with the patcher (run it TWICE: first run self-updates the files, second applies them), then test with `/spawn npc 8000014`.
 
 ## What the repo ships (self-contained) vs what it doesn't
 
 | Shipped (in-repo) | NOT shipped (must exist on the machine or be regenerated) |
 |---|---|
-| `patcher/` — all 8 client files (`.chr` w/ PhysicalProxies, `.cdf`, `.mtl`, `.cal`, `.bonelodxml`, 3×`.dds`) + tooling + crash-bisect variants | L2 game files (`.ukx/.utx` — the `l2-kamael` tree) |
+| `patcher/` — all 10 client files (the `.chr` test chain + the confirmed-working `baium_stone.cgf`/`baium_stone.mtl`) + tooling + crash-bisect variants (incl. `stone_f2_flags2`) | L2 game files (`.ukx/.utx` — the `l2-kamael` tree) |
 | `data/baium_statue.glb` (2.5 MB — chr_writer input) + `data/umodel_export/*` (gltf+bin for baium_m00, baium_npc_m00, manadragora_m00) | umodel binary (rebuild per `04` if you need re-exports) |
 | `tools/` — every script (chr_writer, pak_add, migrate v2, audit, …) | Blender (only for re-derivation/preview work) |
 | `artifacts/canonical_baium_rows.sql` — canonical SERVER rows for 8000012/8000013 + model chain | the 24.9 GB `game_pak` itself (comes with the client) |
@@ -58,11 +58,11 @@ Only when you must change geometry/materials/skeleton:
 | Step | Check | Expected |
 |---|---|---|
 | patcher run | report line | `RESULT: N PASS / 0 FAIL` |
-| pak state | `BaiumPatcher.cmd --status` | 8 entries under `…/baium/baium_statue/` |
-| client DB | `--status` | 4 rows PRESENT + join prints both `.cdf` paths |
-| server DB | migrate `--status` + canonical SQL | 8000012 ai 13/faction 115/grade 5; 8000013 model 8000010 |
+| pak state | `BaiumPatcher.cmd --status` | 10 entries under `…/baium/baium_statue/` |
+| client DB | `--status` | 8000012/8000013/8000014 rows PRESENT + joins print the `.cdf` paths + the stone `cgf://…baium_stone.cgf` |
+| server DB | migrate `--status` + canonical SQL | 8000012 ai 13/faction 115/grade 5; 8000013 model 8000010; 8000014 ai 25 'dummy'/aggression f (inert — see `13` §6) |
 | server log | grep LoadStats | `npc_missing_templates: 0` |
-| in-game | `/spawn npc 8000012` then `8000013` | control renders; statue renders or balls (then follow `10`'s variant bisect) |
+| in-game | `/spawn npc 8000012` (control), `8000014` (static stone), `8000013` (`.chr` test) | control renders; **STONE RENDERS — confirmed 2026-12-13 (`13`)**; `.chr` crashes — but read `13` §7 (MeshSubsets) before bisecting per `10` |
 
 ## Known residual risks (honest list)
 
