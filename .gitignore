@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+patch_log.txt
+crash_context.txt
