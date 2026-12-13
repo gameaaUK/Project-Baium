@@ -69,6 +69,17 @@ STEP 3 ISOLATION TEST (double-click):  BaiumStep3.cmd
   rollback (undo):
     UPDATE actor_models SET model_file='objects/characters/monster/baium/baium_statue/baium_statue.cdf' WHERE id=8000009;
 
+CRASH LOG (double-click):  BaiumCrashLog.cmd
+  The game log is written on the play machine at runtime (it is NOT in the
+  repo), so this finds it for you. AFTER reproducing a crash (spawn 8000013,
+  let it crash), double-click this: it searches the client folder for the game
+  log, picks the newest one holding a crash, and prints + saves the ~40 lines
+  immediately before the last EXCEPTION block, plus the log's full path.
+  Paste that back for diagnosis. Options:
+    --list        only list the log files it found
+    --log <path>  use a specific log file (skip the search)
+    --lines N     context lines before the crash (default 40)
+
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 
