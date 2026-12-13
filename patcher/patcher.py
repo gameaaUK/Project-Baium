@@ -97,12 +97,19 @@ def self_update(offline):
         return
     try:
         remote_v = fetch(REPO_BASE + "VERSION").decode().strip()
+        # Always refresh MANIFEST.txt locally FIRST. The old code downloaded the
+        # files the manifest listed but never the manifest itself, so once an
+        # asset's md5 changed between versions, check_assets compared the good
+        # new asset against a STALE manifest and falsealarmed "asset broken".
+        man_bytes = fetch(REPO_BASE + "MANIFEST.txt")
+        with open(os.path.join(HERE, "MANIFEST.txt"), "wb") as _fh:
+            _fh.write(man_bytes)
         local_v = open(os.path.join(HERE, "VERSION")).read().strip() if os.path.exists(os.path.join(HERE, "VERSION")) else "0"
         if remote_v == local_v:
             log(f"self-update: up-to-date (v{local_v})", True)
             return
         log(f"self-update: v{local_v} -> v{remote_v}; refreshing files")
-        man = fetch(REPO_BASE + "MANIFEST.txt").decode()
+        man = man_bytes.decode()
         n = 0
         for line in man.splitlines():
             line = line.strip()
@@ -144,8 +151,18 @@ def check_assets():
         local = os.path.join(HERE, rel)
         checked += 1
         if not os.path.exists(local) or md5_file(local) != want:
-            log(f"asset broken/missing: {rel}", False)
-            bad += 1
+            # self-heal: re-download from the repo, then re-verify
+            try:
+                os.makedirs(os.path.dirname(local), exist_ok=True)
+                with open(local, "wb") as _fh:
+                    _fh.write(fetch(REPO_BASE + rel))
+            except Exception as _e:
+                log(f"asset re-download failed: {rel} ({type(_e).__name__})", False)
+            if not os.path.exists(local) or md5_file(local) != want:
+                log(f"asset broken/missing: {rel}", False)
+                bad += 1
+            else:
+                log(f"asset re-downloaded + verified: {rel}", True)
     log(f"asset self-check: {checked - bad}/{checked} ok", bad == 0)
     return bad == 0
 
