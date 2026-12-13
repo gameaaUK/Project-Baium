@@ -6,7 +6,7 @@ db81b0c357afe89e6b97dbb776f984ac  BaiumCrashLog.cmd
 5cc82c9e5f584187b5336d4144db7828  BaiumRestore.cmd
 b948c5e7ac074990286150679484d1c4  BaiumStep3.cmd
 7a596e8cba26c6be2015af910149b9db  README.txt
-8f0b23b09147d215614e46ea1922e0c3  VERSION
+803e3564c7d54bc317c74860da9cb559  VERSION
 dd9276c20a34b5b2302fb7faa1af71f1  assets/objects/characters/monster/baium/baium_statue/baium_statue.bonelodxml
 af66033e8bd7108418fc594f379db346  assets/objects/characters/monster/baium/baium_statue/baium_statue.cal
 a42180ba921bb255bde9743d766b3d4e  assets/objects/characters/monster/baium/baium_statue/baium_statue.cdf
@@ -15,10 +15,12 @@ c7673bcfd3805600a09f37819305654b  assets/objects/characters/monster/baium/baium_
 ec33cd991ab5ab1bd5635b40ce6a96b7  assets/objects/characters/monster/baium/baium_statue/baium_statue_ddn.dds
 2b2018130b8bc15efccbcbab98f8076c  assets/objects/characters/monster/baium/baium_statue/baium_statue_df.dds
 de3e50576c84507e2904b583982a3fad  assets/objects/characters/monster/baium/baium_statue/baium_statue_sp.dds
+02476fa7021683d7ed8adb046086d3ca  assets/objects/characters/monster/baium/baium_statue/baium_stone.cgf
 8fb8351ee0b10cfa33019dafdbeb0857  crashlog.py
-9dacbc26a09d5adaa50dc5e20d1048e7  migrate_baium_statue_db.py
+eb6293132b4369faa4ec514e2258f27c  migrate_baium_statue_db.py
 d9ee200ec2ce7158eb6845d1ce5cfa56  pak_add.py
 fc5478e5b7e42b7ad8483fc813a6d979  patcher.py
+817f0064a32b5c90e436851b668bd86b  register_baium_stone.py
 49853ecdca5b7aae0e01610359007968  step3_model_file.py
 a42180ba921bb255bde9743d766b3d4e  variants/legacy6/baium_statue.cdf
 5f7911f2203807db877a13eba70c3c12  variants/legacy6/baium_statue.chr

@@ -166,6 +166,9 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     ensure_model_chain(c)
     ensure_npcs(c, source_npc, with_name_text)
     c.commit()
+    c.close()
+    import register_baium_stone
+    register_baium_stone.apply(db)   # isolated static "Baium Stone" PrefabModel NPC
     status(db)
     print("APPLY_DONE")
 
@@ -182,6 +185,9 @@ def rollback(db):
             print(f"deleted {t} id {i} ({n} rows)")
     # NOTE: leaves localized_texts name rows in place (harmless; ids >> shipped range)
     c.commit()
+    c.close()
+    import register_baium_stone
+    register_baium_stone.rollback(db)   # remove the Baium Stone PrefabModel chain
     print("ROLLBACK_DONE")
 
 def promote(db):
