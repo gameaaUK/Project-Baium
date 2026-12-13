@@ -24,7 +24,7 @@ superseded. Patcher v1.5.4, repo head fc63139.
 | DB migration both sides, idempotent, reversible | **PASS** | server applied (+backup); client applied by user; script idempotent |
 | Test NPC spawns server-side | **PASS** | `npc_missing_templates: 0`; user sees it in-world |
 | **Renders as stone Baium in the actual client** | **SUPERSEDED — the STATIC stone renders (Phase 14)** | the `.chr` (8000013) still crashes, but the static PrefabModel form (8000014) is CONFIRMED rendering 2026-12-13 — see the Phase-14 scoreboard below + `13` |
-| Awakened asset (stage 2) | IN PROGRESS (v1.5.5) | the `.chr` got the MeshSubsets stock-layout fix (603,209 B, md5 `2ecc9c1e…`; `.cgf`-regeneration consistency proof) + 8000013 renamed 'BaiumAwakened'; client render test pending (`13` §9) |
+| Awakened asset (stage 2) | IN PROGRESS — animated `.chr` PARKED (crashed even with the v1.5.5 MeshSubsets fix; deeper fault — .cdf/anim/skeleton layer, user: "come back later"); the COLOURED STATIC twin shipped v1.5.6 (NPC 8000015 'BaiumAwakenedStatic' — awakened `_sp`-RGB skin, same geometry, own PrefabModel chain; server DB applied; client test pending — `13` §11) |
 | Animations (wait-only for statue) | NOT TESTED | `.cal` currently points at juggernaut's anim assets (test shim) |
 
 ## Phase-14 scoreboard — static stone (NPC 8000014, PrefabModel), confirmed 2026-12-13

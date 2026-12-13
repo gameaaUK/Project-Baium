@@ -178,6 +178,8 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     c.close()
     import register_baium_stone
     register_baium_stone.apply(db)   # isolated static "Baium Stone" PrefabModel NPC
+    import register_baium_awakened_static
+    register_baium_awakened_static.apply(db)   # coloured static "BaiumAwakenedStatic"
     status(db)
     print("APPLY_DONE")
 
@@ -197,6 +199,8 @@ def rollback(db):
     c.close()
     import register_baium_stone
     register_baium_stone.rollback(db)   # remove the Baium Stone PrefabModel chain
+    import register_baium_awakened_static
+    register_baium_awakened_static.rollback(db)   # remove the coloured static chain
     print("ROLLBACK_DONE")
 
 def promote(db):

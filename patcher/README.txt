@@ -144,6 +144,26 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
   Baium_anim animations); still crashes -> capture the Game.log (next
   suspects: the .cdf empty AttachmentList, then anim-graph/skeleton binding).
 
+  v1.5.6 THE COLOURED TWIN (NPC 8000015 'BaiumAwakenedStatic'): the awakened
+  L2 skin as a SECOND static PrefabModel -- same validated geometry as the
+  stone, own material + own chain, nothing reused. Ground truth (umodel
+  shader-props export, confirmed identical for antaras_m00): the L2 boss
+  shaders reference Diffuse = baium_t00_sp / SpecularityMask = baium_t00_sp
+  with AlphaTest=false and NormalMap=None -- the "_sp" textures ARE the skin
+  (RGB = skin, alpha = specularity mask); there is NO separate baium_t00/t01
+  diffuse texture in the client (the 1392 B entries are the SHADER objects).
+  Assets (all uniquely named, same directory): baium_awakened_static.cgf
+  (the stone .cgf with both MtlName chunks + SourceInfo rewritten to resolve
+  baium_awakened_static.mtl; geometry byte-identical), .mtl (HumanSkin, 2
+  SubMaterials: t00/t01 opaque _sp-RGB diffuses + the _sp-ALPHA grayscale
+  specularity masks + flat normal), 5x .dds (1398232 B DXT5 1024x1024 9 mips).
+  Registration: npcs 8000015 clones 8000014 (keeps scale 2.0 / faction 115 /
+  inert AI) -> models 8000012 -> prefab 8000012 -> the new .cgf. Wired into
+  migrate apply/rollback; tested on a DB copy (apply/rollback/re-apply).
+  TEST: patcher (twice) -> restart client -> spawn 8000014 AND 8000015 side
+  by side: grey petrified stone vs brown/bronze living skin, both motionless.
+  Tools: make_baium_awakened_static_cgf.py, register_baium_awakened_static.py.
+
   baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
   skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
   zeroed -- same silhouette, materials and textures, but static.  Its MtlName
@@ -161,5 +181,5 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 
-Do not delete: assets\ (the 10 files), state\ (rollback snapshots),
+Do not delete: assets\ (the 17 files), state\ (rollback snapshots),
 MANIFEST.txt, VERSION.

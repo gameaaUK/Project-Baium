@@ -296,22 +296,18 @@ targetable" = the clean no-model baseline (server spawns it, client has no rows)
    `main_world/npc_spawns.json` entry once its permanent world position is decided
    (the 8000013 entry sits commented out at X 9615 Y 10358 from the Dec-12
    despawn test; north = +Y).
-3. The awakened/live version: **STARTED (v1.5.5)** — `baium_statue.chr` got the
-   MeshSubsets stock-layout fix (603,209 B, md5 `2ecc9c1e53631e7b604602f903a246ef`;
-   tool `tools/fix_chr_meshsubsets.py`; all other chunks byte-identical; the
-   converter re-parses clean; regenerating the `.cgf` from the fixed `.chr`
-   reproduces the shipped stone's md5 exactly — consistency proof) and NPC
-   8000013 was renamed 'BaiumStatueTest' -> 'BaiumAwakened' (server DB +
-   idempotent migration branch, tested on a DB copy). Mapping per the user:
-   **8000013 = awakened, 8000014 = stone**; 8000012 stays the Phase-0 host.
-   NEXT = the client test: patcher (twice) -> restart client -> `/spawn npc
-   8000013`. Renders -> the Dec-12 crash WAS the MeshSubsets defect; next
-   steps = awakened materials (live skin textures) + real `Baium_anim`
-   animations (the `.cal` is still the juggernaut shim). Still crashes ->
-   Game.log; next suspects in order: the `.cdf` empty AttachmentList, then
-   anim-graph/skeleton binding (the superseded hypothesis resurfaces only if
-   the MeshSubsets fix proves insufficient).
-4. `crashlog.py` cannot auto-locate the client's Game.log yet (it falls back to
+3. The animated `.chr` (8000013 'BaiumAwakened'): **PARKED per the user** —
+   it CRASHED even with the v1.5.5 MeshSubsets stock-layout fix, so the
+   `.chr`-path fault is deeper than that chunk (the MeshSubsets fix remains
+   valid + necessary for the `.cgf` path — proven by the stone — but was not
+   the whole `.chr` story). We come back to it later; next suspects then, in
+   order: the `.cdf` empty AttachmentList, then the anim-graph/skeleton
+   binding hypothesis.
+4. The COLOURED STATIC twin (v1.5.6, §11): NPC 8000015 'BaiumAwakenedStatic'
+   built + registered (server DB applied) — client test pending (spawn it
+   beside 8000014). The animated awakened boss (materials on the `.chr` +
+   real `Baium_anim` conversion) remains a later stage.
+5. `crashlog.py` cannot auto-locate the client's Game.log yet (it falls back to
    `patch_log.txt` — the "only reporting the baiumpatcher" behavior). Once the
    user reports the Game.log path, add it to its TARGETED list.
 
@@ -340,3 +336,96 @@ targetable" = the clean no-model baseline (server spawns it, client has no rows)
 - Host-side validation of the shipped `.cgf`: `cgf_probe.py` (13 chunks tile, 13/13
   embedded headers, MeshSubsets 104 B stock layout) + cgf-converter GLB re-parse
   rc=0. See `artifacts/static_stone_verification.md` for md5 pins + outputs.
+- 2026-12-13 ~16:5x — user reported: 8000013 CRASHED (v1.5.5 `.chr` + MeshSubsets
+  fix) -> parked per user ("we will come back to it later"); instruction: build
+  the coloured static as a NEW NPC (8000015), leave 8000013 alone.
+- 2026-12-13 ~17:0x-17:3x — v1.5.6 (the coloured twin, §11): scanned all 476 L2
+  client packages for baium textures; umodel shader-props export proved the
+  awakened skin = the `_sp` textures' RGB (alpha = specularity mask; no separate
+  `_t00/_t01` diffuse exists; antaras_m00 confirms the boss convention); built
+  5 .dds + .mtl + renamed .cgf + register_baium_awakened_static.py; DB cycle
+  tested on a copy (apply/rollback/re-apply) then applied to the server DB.
+  Client test pending.
+
+## 11. The coloured twin — NPC 8000015 'BaiumAwakenedStatic' (v1.5.6)
+
+The awakened L2 appearance as a SECOND static PrefabModel: same validated
+geometry as the stone, own material, own chain, nothing reused. Two
+independently spawnable NPCs:
+
+| NPC | Appearance | Animation |
+|---|---|---|
+| 8000014 BaiumStone | grey/petrified (baium_npc_t00/t01) | none |
+| 8000015 BaiumAwakenedStatic | original living colours (baium_t00_sp/t01_sp) | none |
+
+### The texture ground truth (why "_sp" IS the skin)
+
+umodel's shader-props export of the awakened mesh (LineageMonsters.ukx
+baium_m00 -> shaders baium_t00/baium_t01 in LineageMonstersTex; the SAME
+pattern holds for antaras_m00, so it is the L2 boss convention, not a
+Baium quirk):
+
+```
+Diffuse         = Texture'baium.baium_t00_sp'   <- the _sp RGB is the skin
+Specular        = TexEnvMap'mechanic_golem.11'
+SpecularityMask = Texture'baium.baium_t00_sp'   <- the _sp alpha is the mask
+NormalMap       = None                          <- flat normal
+AlphaTest       = false                         <- alpha not used for cutout
+```
+
+There is NO separate `baium_t00`/`baium_t01` diffuse texture anywhere in the
+client (a full 476-package scan found only: the `_sp` masks in
+LineageMonstersTex, the grey `baium_npc_t00/t01` stone diffuses in
+LineageNpcsTex, `baium_00/01` in Aden_tower_of_hubris_t (512², not referenced
+by the mesh — zone decor/props), and a ring icon). The 1392 B "baium_t00/
+baium_t01" entries from Phase 7 are the SHADER objects. Bucket analysis of
+the `_sp` textures: ~87-95% low-alpha (RGB = dark warm brown 64,48,39 /
+36,30,26 — the skin base), sparse brighter tan/white detail distributed
+across the whole map; the L2 shader ignores alpha, so the RGB is what renders
+— a brown/bronze living skin against the stone's neutral grey (stone sat
+39-51 vs `_sp` sat 104/67).
+
+### Assets (all uniquely named; same directory as the stone)
+
+- `baium_awakened_static.cgf` (249,150 B, md5 40346292c5e0c2571c54fdbe838f31bc)
+  — the stone `.cgf` with both MtlName chunks rewritten
+  'baium_statue' -> 'baium_awakened_static' and SourceInfo updated; geometry
+  byte-identical; full rebuild (the 16-byte table carries absolute offsets, so
+  any length change re-lays-out the file). Tool:
+  `tools/make_baium_awakened_static_cgf.py`. Probe: 13 chunks tile, 13/13
+  embedded headers, MeshSubsets 104 B stock layout; converter re-parses rc=0.
+- `baium_awakened_static.mtl` — HumanSkin, 2 SubMaterials matching the mesh's
+  2 sections (MatID 0 -> t00, MatID 1 -> t01): Diffuse/SubSurface =
+  `baium_awakened_static_t00_df.dds` / `_t01_df.dds` (the `_sp` RGB, alpha
+  forced 255 — opaque, so the template's AlphaTest 0.208 cannot cut);
+  Specular = `baium_awakened_static_t00_spec.dds` / `_t01_spec.dds` (the
+  `_sp` ALPHA as grayscale — the correct specularity masks per the L2 shader);
+  Normalmap = `baium_awakened_static_ddn.dds` (flat 128,128,255 — L2
+  NormalMap=None); Environment = sunol_cubemap (client-global).
+- 5x `.dds`, each 1,398,232 B DXT5 1024x1024 9 mips (make_dds.py, byte-size
+  identical to the client convention). md5s in artifacts.
+
+### Registration (server DB applied 2026-12-13)
+
+```
+npcs 8000015 'BaiumAwakenedStatic'  (clone of 8000014: scale 2.0, faction 115,
+                                     ai_file_id 25 'dummy', aggression 'f' -- inert)
+  -> models 8000012 (PrefabModel, clone of the stone's 8000011)
+     -> prefab_models / prefab_elements 8000012
+        cgf://objects/characters/monster/baium/baium_statue/baium_awakened_static.cgf
+```
+
+Tool: `register_baium_awakened_static.py` (wired into migrate apply/rollback;
+DB cycle tested on a copy: apply -> verify -> rollback -> re-apply, all clean).
+Id safety: server maxima were npcs 8000014 / models 8000011 / prefab 8000011;
+8000015 + 8000012 verified free before choosing. 8000012/13/14 + all
+juggernaut records untouched.
+
+### Test (pending)
+
+Patcher (twice) -> restart client -> spawn BOTH beside each other:
+`/spawn npc 8000014` (grey stone) and `/spawn npc 8000015` (brown/bronze
+awakened). Both must be motionless and render. If the awakened twin renders
+white/textureless -> material resolution (.mtl/dds paths); if it renders but
+looks too dark -> raise the .mtl Diffuse multiplier (template values kept for
+the first test — one variable).
