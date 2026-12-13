@@ -105,6 +105,20 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
   -- the server-side row was fixed in place on 2026-12-13; a fresh client DB
   now gets the inert AI at registration time.
 
+  v1.5.3 CRASH FIX (static stone render): the first client test of 8000014
+  crashed (0xC0000005, "attempt to read from address 0x07a37000" -- a
+  page-aligned read past a buffer; the Game.log stayed silent, i.e. every
+  asset WAS found and the client died mid-parse).  Root-cause candidate: the
+  .cgf's MeshSubsets chunk was a hybrid no shipped file uses -- .chr-style
+  Flags=2 + a 149-bone index array but WITHOUT the tail the juggernaut .chr
+  carries, while every stock .cgf PrefabModel (bomb / housing_sign /
+  ga_giantstone / towerrock) uses Flags=0 + records only.  The chunk is now
+  rewritten to the stock .cgf layout: Flags=0, the same two 36-byte subset
+  records (index ranges verified against the umodel sections), array dropped.
+  Everything else in the .cgf is byte-identical; the converter re-parses it
+  clean.  The previous .cgf is kept as variants\stone_f2_flags2\ for the next
+  bisect step if the stock layout still crashes.
+
   baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
   skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
   zeroed -- same silhouette, materials and textures, but static.  Its MtlName
