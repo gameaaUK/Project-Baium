@@ -55,6 +55,6 @@ Big binaries (BLEND, umodel logs, ~20 MB) are NOT shipped — regenerate per the
 | Statue ≡ awakened geometry | byte-identical export bins, md5 `7f3bd0c1258a56fa4c9b36294acc99ab` |
 | `baium_statue.chr` (current, w/ PhysicalProxies) | 603,511 B, md5 `ac5dd7a9ae71608628ceab8d4cb38a5c`, 21 chunks |
 | Stone textures | `baium_npc_t00` / `baium_npc_t01` (DXT1 1024², RGB ≈ (60,58,51)) — `_sp` masks are NOT diffuse |
-| Test NPC | 8000013 `BaiumStatueTest` → model 8000010 → `baium_statue.cdf`, scale 2.0, spawn X 9615 Y 10358 Z 210 |
+| Awakened boss | 8000013 `BaiumAwakened` → model 8000010 → `baium_statue.cdf`, scale 2.0 (v1.5.5: renamed from `BaiumStatueTest`; the static stone is npc 8000014 — `13`) |
 | Live NPC | 8000012 `Baium` (model 586 juggernaut placeholder, scale 2.0) — boss AI intact |
 | game_pak | WIBO format, 218,068 entries at rest; +8 entries = +4,810,752 B (fileCount → 218,076) |

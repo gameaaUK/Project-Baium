@@ -24,7 +24,7 @@ superseded. Patcher v1.5.4, repo head fc63139.
 | DB migration both sides, idempotent, reversible | **PASS** | server applied (+backup); client applied by user; script idempotent |
 | Test NPC spawns server-side | **PASS** | `npc_missing_templates: 0`; user sees it in-world |
 | **Renders as stone Baium in the actual client** | **SUPERSEDED — the STATIC stone renders (Phase 14)** | the `.chr` (8000013) still crashes, but the static PrefabModel form (8000014) is CONFIRMED rendering 2026-12-13 — see the Phase-14 scoreboard below + `13` |
-| Awakened asset (stage 2) | NOT TESTED | not started; first lead = `13` §7 (MeshSubsets treatment for the `.chr`) |
+| Awakened asset (stage 2) | IN PROGRESS (v1.5.5) | the `.chr` got the MeshSubsets stock-layout fix (603,209 B, md5 `2ecc9c1e…`; `.cgf`-regeneration consistency proof) + 8000013 renamed 'BaiumAwakened'; client render test pending (`13` §9) |
 | Animations (wait-only for statue) | NOT TESTED | `.cal` currently points at juggernaut's anim assets (test shim) |
 
 ## Phase-14 scoreboard — static stone (NPC 8000014, PrefabModel), confirmed 2026-12-13
@@ -47,7 +47,7 @@ The static stone (8000014) is CONFIRMED — see `13-static-stone-prefabmodel.md`
 
 1. User visual confirmations (13 §9): the stone stays COMPLETELY still (the inert AI is live server-side); fine-detail geometry/texture check; the "BaiumStone" name tag renders.
 2. Decide the stone's permanent world position, then add its `main_world/npc_spawns.json` entry — it is `/spawn`-only until then (the 8000013 entry sits commented out at X 9615 Y 10358; north = +Y).
-3. Awakened boss (stage 2): NOT started, per the stop rule. FIRST LEAD (13 §7): the Dec-12 `.chr` crashes plausibly share the MeshSubsets defect the static stone exposed — give the `.chr` the stock-layout/tail treatment FIRST; do NOT rebuild the skeleton on the old anim-graph assumption.
+3. Awakened boss (stage 2): **STARTED (v1.5.5)** — the `.chr` got the MeshSubsets stock-layout fix and 8000013 was renamed 'BaiumAwakened' (8000013 = awakened, 8000014 = stone, per the user). NEXT = client test: patcher (twice) -> restart client -> `/spawn npc 8000013`. Renders -> next: awakened materials + real Baium_anim animations; still crashes -> Game.log, then the `.cdf` AttachmentList, then anim-graph/skeleton binding.
 
 <details>Historical — the 8000013 `.chr` round (superseded by the stone):
 

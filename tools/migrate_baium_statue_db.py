@@ -30,8 +30,9 @@ Rows added (never modifies existing rows unless --repair-existing):
         sub_id = 8000009
     npcs         8000012 = 'Baium'            (bootstrap from --source-npc
                  if absent; model_id 586 juggernaut — the rendering control)
-    npcs         8000013 = 'BaiumStatueTest'  (clone of 8000012,
-                 model_id 8000010 — the statue test)
+    npcs         8000013 = 'BaiumAwakened'    (clone of 8000012,
+                 model_id 8000010 — the AWAKENED boss; v1.5.5 rename from
+                 'BaiumStatueTest'; the static stone is npc 8000014)
     Bootstrap overrides: name, level, scale=2.0, model_id, equips->NULL,
     crowd_effect->'f', comment fields. Structural render-relevant fields
     (grade/kind/template/tendency/milestone/translate) keep the shipped
@@ -51,6 +52,8 @@ usage:
 import argparse, os, shutil, sqlite3, sys
 
 ACTOR_ID, MODEL_ID, NPC_LIVE, NPC_TEST = 8000009, 8000010, 8000012, 8000013
+NPC_TEST_NAME = "BaiumAwakened"   # v1.5.5: 8000013 is the AWAKENED boss (the
+                                  # static stone is npc 8000014 -- see docs/13)
 SRC_ACTOR, SRC_MODEL, DEFAULT_SOURCE_NPC = 294, 586, 1310
 NEW_CDF = "objects/characters/monster/baium/baium_statue/baium_statue.cdf"
 SCALE = 2.0
@@ -113,9 +116,15 @@ def ensure_npcs(c, source_npc, with_name_text=False, verbose=True):
     if not has(c, "npcs", NPC_TEST):
         if not has(c, "npcs", NPC_LIVE):
             sys.exit(f"npc {NPC_LIVE} missing (bootstrap failed)")
-        o = npc_overrides(NPC_TEST, "BaiumStatueTest", MODEL_ID)
+        o = npc_overrides(NPC_TEST, NPC_TEST_NAME, MODEL_ID)
         clone(c, "npcs", NPC_LIVE, NPC_TEST, o)
-        if verbose: print(f"npcs +{NPC_TEST} 'BaiumStatueTest' (model {MODEL_ID})")
+        if verbose: print(f"npcs +{NPC_TEST} '{NPC_TEST_NAME}' (model {MODEL_ID})")
+    else:
+        # v1.5.5: idempotent rename -- 8000013 is the AWAKENED boss now.
+        cur = c.execute("SELECT name FROM npcs WHERE id=?", (NPC_TEST,)).fetchone()[0]
+        if cur != NPC_TEST_NAME:
+            c.execute("UPDATE npcs SET name=? WHERE id=?", (NPC_TEST_NAME, NPC_TEST))
+            if verbose: print(f"npcs {NPC_TEST} renamed '{cur}' -> '{NPC_TEST_NAME}'")
     if with_name_text:
         _name_text(c, verbose)
 
@@ -127,7 +136,7 @@ def _name_text(c, verbose):
         return
     import time
     base = int(time.time() * 1000) % 1000000 + 900000000
-    for i, (nid, txt) in enumerate(((NPC_LIVE, "Baium"), (NPC_TEST, "Baium Statue (test)"))):
+    for i, (nid, txt) in enumerate(((NPC_LIVE, "Baium"), (NPC_TEST, "Baium Awakened"))):
         exists = c.execute("SELECT 1 FROM localized_texts WHERE tbl_name='npcs' AND tbl_column_name='name' AND idx=?", (nid,)).fetchone()
         if exists:
             continue

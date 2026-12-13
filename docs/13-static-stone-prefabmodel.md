@@ -296,8 +296,21 @@ targetable" = the clean no-model baseline (server spawns it, client has no rows)
    `main_world/npc_spawns.json` entry once its permanent world position is decided
    (the 8000013 entry sits commented out at X 9615 Y 10358 from the Dec-12
    despawn test; north = +Y).
-3. The awakened/live version: NOT started (per the stop rule). First lead = §7's
-   `.chr` MeshSubsets treatment; the Dec-12 skeleton hypothesis is superseded.
+3. The awakened/live version: **STARTED (v1.5.5)** — `baium_statue.chr` got the
+   MeshSubsets stock-layout fix (603,209 B, md5 `2ecc9c1e53631e7b604602f903a246ef`;
+   tool `tools/fix_chr_meshsubsets.py`; all other chunks byte-identical; the
+   converter re-parses clean; regenerating the `.cgf` from the fixed `.chr`
+   reproduces the shipped stone's md5 exactly — consistency proof) and NPC
+   8000013 was renamed 'BaiumStatueTest' -> 'BaiumAwakened' (server DB +
+   idempotent migration branch, tested on a DB copy). Mapping per the user:
+   **8000013 = awakened, 8000014 = stone**; 8000012 stays the Phase-0 host.
+   NEXT = the client test: patcher (twice) -> restart client -> `/spawn npc
+   8000013`. Renders -> the Dec-12 crash WAS the MeshSubsets defect; next
+   steps = awakened materials (live skin textures) + real `Baium_anim`
+   animations (the `.cal` is still the juggernaut shim). Still crashes ->
+   Game.log; next suspects in order: the `.cdf` empty AttachmentList, then
+   anim-graph/skeleton binding (the superseded hypothesis resurfaces only if
+   the MeshSubsets fix proves insufficient).
 4. `crashlog.py` cannot auto-locate the client's Game.log yet (it falls back to
    `patch_log.txt` — the "only reporting the baiumpatcher" behavior). Once the
    user reports the Game.log path, add it to its TARGETED list.
@@ -315,6 +328,15 @@ targetable" = the clean no-model baseline (server spawns it, client has no rows)
   against disk before commit).
 - 2026-12-13 ~15:4x — client test on v1.5.4 (double-run): stone RENDERS, NO CRASH.
   User: "YES FINALLY i see it and NO CRASH".
+- 2026-12-13 ~16:xx — stage 2 started (v1.5.5): `baium_statue.chr` MeshSubsets
+  stock-layout fix applied (`tools/fix_chr_meshsubsets.py`; 603,511 -> 603,209 B;
+  md5 `2ecc9c1e53631e7b604602f903a246ef`; every other chunk payload byte-identical;
+  converter re-parse rc=0; regenerating `baium_stone.cgf` from the fixed `.chr`
+  reproduces md5 `ebf15c46…` exactly — the stone and the awakened `.chr` now carry
+  the identical stock-layout MeshSubsets chunk). NPC 8000013 renamed
+  'BaiumStatueTest' -> 'BaiumAwakened' (server DB + idempotent migration branch;
+  rename tested on a DB copy incl. idempotency). Client test pending:
+  patcher (twice) -> `/spawn npc 8000013`.
 - Host-side validation of the shipped `.cgf`: `cgf_probe.py` (13 chunks tile, 13/13
   embedded headers, MeshSubsets 104 B stock layout) + cgf-converter GLB re-parse
   rc=0. See `artifacts/static_stone_verification.md` for md5 pins + outputs.

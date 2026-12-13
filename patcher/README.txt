@@ -129,6 +129,21 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
   with all entries verified; re-run the patcher TWICE (first refreshes files,
   second applies them) and expect "10/10" + a pak sync line, not UP-TO-DATE.
 
+  v1.5.5 AWAKENED LEAD (stage 2 started): (1) baium_statue.chr got the same
+  MeshSubsets stock-layout fix the stone .cgf needed (Flags=0 + records, bone
+  array dropped; 603,209 B, md5 2ecc9c1e53631e7b604602f903a246ef) -- the .chr
+  carried the IDENTICAL hybrid chunk that crashed the .cgf, and regenerating
+  baium_stone.cgf from the fixed .chr reproduces the shipped stone byte for
+  byte (consistency proof; pre-fix .chr kept as
+  baium_statue.chr.bak-meshsubsets-20261213; tool:
+  tools/fix_chr_meshsubsets.py).  (2) NPC 8000013 renamed 'BaiumStatueTest'
+  -> 'BaiumAwakened' (idempotent in the migration): 8000013 is the awakened
+  boss, 8000014 is the stone.  TEST: re-run the patcher (twice), restart the
+  client, /spawn npc 8000013 -- renders -> the .chr path works and the
+  Dec-12 crash WAS the MeshSubsets defect (next: awakened materials + real
+  Baium_anim animations); still crashes -> capture the Game.log (next
+  suspects: the .cdf empty AttachmentList, then anim-graph/skeleton binding).
+
   baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
   skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
   zeroed -- same silhouette, materials and textures, but static.  Its MtlName

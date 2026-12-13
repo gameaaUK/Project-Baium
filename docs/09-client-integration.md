@@ -73,7 +73,7 @@ Idempotent (every insert guarded by an existence check; re-running is a safe no-
 | `actor_models` | 8000009 → `model_file = objects/characters/monster/baium/baium_statue/baium_statue.cdf` |
 | `models` | 8000010 `baium_statue` (sub_id → 8000009) |
 | `npcs` | 8000012 `Baium` (model 586) — **bootstrapped from shipped npc 1310 if absent** |
-| `npcs` | 8000013 `BaiumStatueTest` — clone of 8000012, `model_id` 8000010 |
+| `npcs` | 8000013 `BaiumAwakened` — clone of 8000012, `model_id` 8000010 (v1.5.5 rename; was `BaiumStatueTest` — the awakened boss; the static stone is npc 8000014, `13`) |
 
 **v2 (2026-12-12) — client-DB-safe.** Verified against the pristine official client DB (`AAemu_client_official_2026-11-21.2` → `game/db/compact.sqlite3`):
 - v1 cloned 8000013 **from 8000012** and silently skipped when 8000012 was absent (pristine client DBs have no 8000012) → NPCs vanished after a client-DB restore. v2 bootstraps 8000012 from `--source-npc` (default **1310**, a shipped juggernaut NPC that renders in-client), overriding only identity fields (name, level, scale 2.0, model_id, equips→NULL, crowd_effect→f, comments); structural render-relevant fields (grade/kind/template/tendency/milestone/translate) keep the shipped row's known-good values.
