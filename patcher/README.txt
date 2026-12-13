@@ -198,3 +198,13 @@ MANIFEST.txt, VERSION.
   _ddn.dds, MtlName + Node chunks = 'baium_awake', DB file_path repointed
   (idempotent fixup in register_baium_awakened_static.py). TEST: patcher (twice)
   -> restart client -> /spawn npc 8000015 (expect the brown/bronze skin now).
+
+  v1.5.9 MANIFEST FIX (the v1.5.3 mistake, again): the v1.5.8 MANIFEST was
+  regenerated BEFORE its final README edit, so its README.txt md5 was stale.
+  The client self-update then failed "md5 mismatch after download: README.txt"
+  on EVERY run, VERSION never left 1.5.4, and the v1.5.8 code (the
+  awakened-static registration + the node-structure fix) never reached the
+  client -- which is why a half-updated patcher showed the stone but not
+  8000015, and an old v1.2.0 patcher showed neither. Manifest regenerated
+  AFTER the edit this time; re-run the patcher (twice) and it self-updates
+  cleanly.
