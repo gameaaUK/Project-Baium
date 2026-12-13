@@ -49,6 +49,26 @@ BISECT THE 8000013 CRASH (double-click):  BaiumBisect.cmd
     no_cal renders/yellow-balls -> .cal/.bonelodxml (juggernaut anim DB) is it
     no_cal still crashes        -> deeper .chr (skeleton/skinning/mesh)
 
+STEP 3 ISOLATION TEST (double-click):  BaiumStep3.cmd
+  Run this AFTER the bisect shows EVERY variant crashes (that rules out
+  PhysicalProxies and the .cal). It proves whether the crash is the baium
+  asset CONTENT or the 8000013 registration: it points NPC 8000013's model at
+  the KNOWN-GOOD juggernaut CDF. ONE variable, fully reversible:
+    [1] Apply   actor_models 8000009.model_file -> juggernaut_warrior.cdf
+    [2] Undo    point it back at baium_statue.cdf (rollback)
+    [S] Status  show the current model_file + the npc->model->actor chain
+  Close the client first. Needs the baium registration (run BaiumPatcher.cmd
+  first if you pressed [R] Restore after a bisect test). Then restart the
+  client and /spawn npc 8000013:
+    RENDERS (a giant juggernaut) -> registration + pipeline are GOOD; the
+                                   crash is 100% the baium asset content.
+    STILL CRASHES                -> the 8000013 registration path is implicated.
+  Backs up compact.sqlite3 -> compact.sqlite3.step3bak before any change.
+  The exact SQL it runs (apply):
+    UPDATE actor_models SET model_file='objects/characters/monster/juggernaut/juggernaut_warrior/juggernaut_warrior.cdf' WHERE id=8000009;
+  rollback (undo):
+    UPDATE actor_models SET model_file='objects/characters/monster/baium/baium_statue/baium_statue.cdf' WHERE id=8000009;
+
 Requirements: Python 3 with `cryptography` or `pycryptodome` (the pak tool
 needs AES). Same python you already used for migrate_baium_statue_db.py.
 
