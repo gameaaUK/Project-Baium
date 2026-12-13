@@ -449,4 +449,11 @@ v1.5.8 after two client tests (v1.5.6 = grey/untextured, v1.5.7 = INVISIBLE):
    chunks = `baium_awake`; DB `prefab_elements.file_path` repointed via an
    idempotent fixup in `register_baium_awakened_static.py` (server DB applied).
    The `.cgf` geometry is unchanged (byte-identical chunks vs the stone).
-   Client test pending: patcher (twice) -> `/spawn npc 8000015`.
+   **CONFIRMED WORKING (v1.5.9, 2026-12-13):** after the clean v1.5.9 retest the
+   user sees BOTH NPCs — the grey stone (8000014) and the brown/bronze awakened
+   static (8000015) — rendering beside each other, no crash ("I LOVE YOU IT
+   WORKED"). The decisive chain was v1.5.7→v1.5.9: the Node-chunk structure fix
+   (ChunkNode_823's name is a FIXED 64-byte field; a length-changing rename
+   shifted the transform and made the NPC invisible), the short material name
+   (`baium_awake`, 11 chars — the 21-char name failed the client's material
+   lookup), and the manifest md5 ordering fix (regenerate AFTER every edit).
