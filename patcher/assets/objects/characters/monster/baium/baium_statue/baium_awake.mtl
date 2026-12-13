@@ -2,19 +2,19 @@
  <SubMaterials>
   <Material Name="SubMtl1" MtlFlags="524416" SpecularLevel="1" Shader="HumanSkin" GenMask="80000102" SurfaceType="" sRGB="2" Diffuse="0.85,0.78,0.68" Specular="0.2509804,0.2509804,0.2509804" Emissive="0,0,0" Shininess="18" Opacity="1" AlphaTest="0.208">
    <Textures>
-    <Texture Map="Diffuse" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t00_df.dds">
+    <Texture Map="Diffuse" File="objects/characters/monster/baium/baium_statue/baium_awake_t00_df.dds">
      <TexMod />
     </Texture>
-    <Texture Map="Specular" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t00_spec.dds">
+    <Texture Map="Specular" File="objects/characters/monster/baium/baium_statue/baium_awake_t00_spec.dds">
      <TexMod />
     </Texture>
-    <Texture Map="Normalmap" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_ddn.dds">
+    <Texture Map="Normalmap" File="objects/characters/monster/baium/baium_statue/baium_awake_ddn.dds">
      <TexMod />
     </Texture>
     <Texture Map="Environment" File="textures/cubemaps/sunol_cubemap.dds">
      <TexMod />
     </Texture>
-    <Texture Map="SubSurface" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t00_df.dds">
+    <Texture Map="SubSurface" File="objects/characters/monster/baium/baium_statue/baium_awake_t00_df.dds">
      <TexMod />
     </Texture>
    </Textures>
@@ -22,19 +22,19 @@
   </Material>
   <Material Name="SubMtl2" MtlFlags="524416" SpecularLevel="1" Shader="HumanSkin" GenMask="80000102" SurfaceType="" sRGB="2" Diffuse="0.85,0.78,0.68" Specular="0.2509804,0.2509804,0.2509804" Emissive="0,0,0" Shininess="18" Opacity="1" AlphaTest="0.208">
    <Textures>
-    <Texture Map="Diffuse" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t01_df.dds">
+    <Texture Map="Diffuse" File="objects/characters/monster/baium/baium_statue/baium_awake_t01_df.dds">
      <TexMod />
     </Texture>
-    <Texture Map="Specular" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t01_spec.dds">
+    <Texture Map="Specular" File="objects/characters/monster/baium/baium_statue/baium_awake_t01_spec.dds">
      <TexMod />
     </Texture>
-    <Texture Map="Normalmap" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_ddn.dds">
+    <Texture Map="Normalmap" File="objects/characters/monster/baium/baium_statue/baium_awake_ddn.dds">
      <TexMod />
     </Texture>
     <Texture Map="Environment" File="textures/cubemaps/sunol_cubemap.dds">
      <TexMod />
     </Texture>
-    <Texture Map="SubSurface" File="objects/characters/monster/baium/baium_statue/baium_awakened_static_t01_df.dds">
+    <Texture Map="SubSurface" File="objects/characters/monster/baium/baium_statue/baium_awake_t01_df.dds">
      <TexMod />
     </Texture>
    </Textures>

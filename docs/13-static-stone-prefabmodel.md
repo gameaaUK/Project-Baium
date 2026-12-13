@@ -429,3 +429,24 @@ awakened). Both must be motionless and render. If the awakened twin renders
 white/textureless -> material resolution (.mtl/dds paths); if it renders but
 looks too dark -> raise the .mtl Diffuse multiplier (template values kept for
 the first test — one variable).
+
+### v1.5.8 correction — short material name + Node-chunk fix (2026-12-13)
+
+The asset names in this section (`baium_awakened_static.*`) were superseded by
+v1.5.8 after two client tests (v1.5.6 = grey/untextured, v1.5.7 = INVISIBLE):
+1. **Node-chunk bug (v1.5.7):** `ChunkNode_823.Read` reads the node name as a
+   FIXED 64-byte field (`ReadFString(64)`) with the node structure (ObjectNodeID,
+   transform, Pos/Rot/Scale) at payload offset 64. The v1.5.7 rename
+   (`name + NUL + rest`) changed the byte length and shifted the structure 9
+   bytes -> garbage transform -> invisible. Fix: rewrite the name in place,
+   NUL-pad the 64-byte field, keep offset 64+ verbatim — structure + transform
+   now verified byte-identical to the stone's; converter renders clean.
+2. **Material name length:** the 21-char `baium_awakened_static` failed the
+   client's material lookup; every name that provably resolves is short
+   (`baium_statue` 12, `ga_giantstone_01` 16). The whole material is now
+   `baium_awake` (11): `baium_awake.cgf` / `baium_awake.mtl` +
+   `baium_awake_t00_df/_t01_df/_t00_spec/_t01_spec/_ddn.dds`; MtlName + Node
+   chunks = `baium_awake`; DB `prefab_elements.file_path` repointed via an
+   idempotent fixup in `register_baium_awakened_static.py` (server DB applied).
+   The `.cgf` geometry is unchanged (byte-identical chunks vs the stone).
+   Client test pending: patcher (twice) -> `/spawn npc 8000015`.

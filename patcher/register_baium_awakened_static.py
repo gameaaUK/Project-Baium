@@ -44,7 +44,11 @@ AWAKE_PREFAB = 8000012
 AWAKE_ELEM   = 8000012
 NPC_SRC      = 8000014     # clone the stone (scale/faction/inert AI)
 MODEL_SRC    = 8000011     # clone the stone's PrefabModel models row
-CGF_PATH     = "objects/characters/monster/baium/baium_statue/baium_awakened_static.cgf"
+# v1.5.8: short material name. The 21-char 'baium_awakened_static' failed the
+# client's material lookup (v1.5.7 rendered the NPC invisible); every name that
+# provably resolves is short ('baium_statue' 12, 'ga_giantstone_01' 16). The
+# .cgf/.mtl/.dds and the MtlName+Node chunks all carry 'baium_awake' (11).
+CGF_PATH     = "objects/characters/monster/baium/baium_statue/baium_awake.cgf"
 FILE_PATH    = "cgf://" + CGF_PATH
 
 
@@ -79,6 +83,15 @@ def ensure_awake(c, verbose=True):
         c.execute("INSERT INTO prefab_elements (id,prefab_model_id,state_id,file_path) "
                   "VALUES (?,?,?,?)", (AWAKE_ELEM, AWAKE_PREFAB, 1, FILE_PATH))
         added.append(f"prefab_elements {AWAKE_ELEM} -> {FILE_PATH}")
+    else:
+        # v1.5.8 idempotent fixup: existing rows may point at the old long
+        # material name; repoint them at the short 'baium_awake' .cgf.
+        cur = c.execute("SELECT file_path FROM prefab_elements WHERE id=?",
+                        (AWAKE_ELEM,)).fetchone()[0]
+        if cur != FILE_PATH:
+            c.execute("UPDATE prefab_elements SET file_path=? WHERE id=?",
+                      (FILE_PATH, AWAKE_ELEM))
+            added.append(f"prefab_elements {AWAKE_ELEM} file_path repointed -> {FILE_PATH}")
     if not has(c, "models", AWAKE_MODEL):
         clone(c, "models", MODEL_SRC, AWAKE_MODEL,
               {"sub_id": AWAKE_PREFAB, "name": "baium_awakened_static",

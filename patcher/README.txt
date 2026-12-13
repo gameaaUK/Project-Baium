@@ -183,3 +183,18 @@ needs AES). Same python you already used for migrate_baium_statue_db.py.
 
 Do not delete: assets\ (the 17 files), state\ (rollback snapshots),
 MANIFEST.txt, VERSION.
+
+  v1.5.8 SHORT MATERIAL NAME (the invisible fix): v1.5.7 renamed the .cgf Node
+  chunk but did it wrong -- ChunkNode_823 reads the node name as a FIXED 64-byte
+  field (ReadFString(64)) with the node structure at payload offset 64, so the
+  naive name+NUL+rest edit shifted the structure 9 bytes (garbage transform ->
+  the NPC rendered INVISIBLE). Fixed: rewrite the name in place, NUL-pad the
+  64-byte field, keep offset 64+ verbatim (structure + transform now verified
+  byte-identical to the stone's; converter renders the .cgf clean). ALSO: the
+  21-char 'baium_awakened_static' failed the client's material lookup (grey or
+  invisible); every name that provably resolves is short ('baium_statue' 12,
+  'ga_giantstone_01' 16) -> the whole material is renamed 'baium_awake' (11):
+  baium_awake.cgf/.mtl + baium_awake_t00_df/_t01_df/_t00_spec/_t01_spec/
+  _ddn.dds, MtlName + Node chunks = 'baium_awake', DB file_path repointed
+  (idempotent fixup in register_baium_awakened_static.py). TEST: patcher (twice)
+  -> restart client -> /spawn npc 8000015 (expect the brown/bronze skin now).

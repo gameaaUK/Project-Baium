@@ -24,7 +24,7 @@ MtlName_TYPE = 0xCCCC0014
 SourceInfo_TYPE = 0xCCCC0013
 Node_TYPE = 0xCCCC000B
 OLD_NAME = b"baium_statue"
-NEW_NAME = b"baium_awakened_static"
+NEW_NAME = b"baium_awake"
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "baium_stone.cgf"
@@ -56,16 +56,22 @@ def main():
         elif c["cid"] == 0 and c["t"] == SourceInfo_TYPE:
             if b"baium_stone.cgf" in c["pay"]:
                 c["pay"] = c["pay"].replace(b"baium_stone.cgf",
-                                            b"baium_awakened_static.cgf")
+                                            b"baium_awake.cgf")
                 srcinfo += 1
         elif c["t"] == Node_TYPE:
-            # v1.5.7: restore the MtlName==Node-name convention (every shipped
-            # .chr/.cgf carries both) in case the client keys material lookup
-            # off the node name. The node name sits at payload offset 0.
-            z = c["pay"].index(b"\x00", 0)
-            old = c["pay"][:z]
+            # ChunkNode_823 reads Name = ReadFString(64): the name field is a
+            # FIXED 64 bytes and the node structure (ObjectNodeID, transform,
+            # Pos/Rot/Scale, ...) starts at payload offset 64. Rewrite the name
+            # in place, NUL-pad the field to exactly 64 bytes, and keep every
+            # byte from offset 64 verbatim. A length-changing edit (v1.5.7's
+            # naive name+NUL+rest) shifts the structure and corrupts it -- that
+            # is what made the v1.5.7 NPC render invisible.
+            pay = c["pay"]
+            assert len(pay) >= 64, f"Node payload too short ({len(pay)})"
+            z = pay.index(b"\x00")
+            old = pay[:z]
             assert old == OLD_NAME, f"unexpected Node name {old!r} id={c['cid']}"
-            c["pay"] = NEW_NAME + b"\x00" + c["pay"][z + 1:]
+            c["pay"] = NEW_NAME + b"\x00" * (64 - len(NEW_NAME)) + pay[64:]
             nodenames += 1
     assert mtlnames == 2, f"expected 2 MtlName chunks, found {mtlnames}"
     # rebuild: header + table (fresh offsets) + chunks (fresh embedded headers)
