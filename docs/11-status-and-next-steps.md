@@ -41,13 +41,27 @@ superseded. Patcher v1.5.4, repo head fc63139.
 | "BaiumStone" name tag renders | **PENDING** | an earlier "text didn't render" remark was never resolved; if the tag is missing it is a separate localized_texts/name issue |
 | Rollback reversible | **PASS** | `BaiumRestore.cmd` (pak tail + all rows) exercised live 2026-12-13 -> clean no-model baseline; `register_baium_stone.py --rollback` removes just the 4 stone rows; named DB backups on both fixes |
 
-## Immediate next action (2026-12-13)
+## Immediate next action (2026-12-13, updated after the v1.5.9 confirmation)
 
-The static stone (8000014) is CONFIRMED — see `13-static-stone-prefabmodel.md`. What remains:
+BOTH static forms are CONFIRMED WORKING in the real client (2026-12-13): the
+grey stone (8000014) and the brown/bronze awakened static (8000015) render
+side by side, no crash — see `13` §11. The Live-Client repo (patch_4) now
+carries the identical state (canonical 17-entry pak asset set + both DB
+chains), so launcher-sync players get the same working client. What remains:
 
-1. User visual confirmations (13 §9): the stone stays COMPLETELY still (the inert AI is live server-side); fine-detail geometry/texture check; the "BaiumStone" name tag renders.
-2. Decide the stone's permanent world position, then add its `main_world/npc_spawns.json` entry — it is `/spawn`-only until then (the 8000013 entry sits commented out at X 9615 Y 10358; north = +Y).
-3. Awakened boss (stage 2): **STARTED (v1.5.5)** — the `.chr` got the MeshSubsets stock-layout fix and 8000013 was renamed 'BaiumAwakened' (8000013 = awakened, 8000014 = stone, per the user). NEXT = client test: patcher (twice) -> restart client -> `/spawn npc 8000013`. Renders -> next: awakened materials + real Baium_anim animations; still crashes -> Game.log, then the `.cdf` AttachmentList, then anim-graph/skeleton binding.
+1. Decide the permanent world position for the stone (and the future
+   interactive Baium), then add its `main_world/npc_spawns.json` entry — it is
+   `/spawn`-only until then (the 8000013 entry sits commented out at
+   X 9615 Y 10358; north = +Y).
+2. **NPC 8000016 — interactive stone → awakened boss**: the design of record is
+   `14-interactive-stone-awakening.md` (evidence base, build gates A0–A3, and
+   open questions Q1–Q4: the "3 stars" mapping, the stone's world position,
+   the two-template entity replacement, boss disposition/loot). Build starts
+   on operator approval; nothing from `14` is applied yet.
+3. Animated awakened (8000013 `.chr`): PARKED per the user ("come back
+   later") — deeper fault (.cdf/anim/skeleton layer). When revisited, the gate
+   B procedure in `14` §4 applies (repoint 8000017's model chain at the fixed
+   `.chr` once it renders).
 
 <details>Historical — the 8000013 `.chr` round (superseded by the stone):
 
