@@ -14,7 +14,11 @@ Chain (all NEW ids; 8000012/8000013 + every juggernaut record untouched):
     -> prefab_models 8000011 -> prefab_elements 8000011
          file_path = cgf://objects/characters/monster/baium/baium_statue/baium_stone.cgf
 
-  npcs 8000014 clones npc 8000013 (Baium) so it keeps Baium's scale/faction/AI.
+  npcs 8000014 clones npc 8000013 (Baium) so it keeps Baium's scale/faction,
+  then overrides the AI to the stock inert PrefabModel pattern (v1.5.2:
+  ai_file_id 25 'dummy' + aggression 'f' -- cloning 8000013 wholesale
+  inherited 'roaming' + aggressive, and with no actor_models row the server's
+  1.0 m/s speed fallback made the stone wander).
   models 8000011 clones a known-good PrefabModel row (1416 lootbox) for valid
   column defaults, then overrides sub_id/name. Column names are matched
   case-insensitively (server DB uses COMMENT, client DB uses comment).
@@ -32,6 +36,7 @@ STONE_PREFAB = 8000011
 STONE_ELEM   = 8000011
 NPC_SRC      = 8000013     # clone Baium's npc row (scale 2.0 / faction / AI)
 PREFAB_SRC   = 1416        # clone a known-good PrefabModel models row (lootbox)
+STONE_AI_FILE = 25         # 'dummy' AI -- the stock lootbox AI (inert, static)
 CGF_PATH     = "objects/characters/monster/baium/baium_statue/baium_stone.cgf"
 FILE_PATH    = "cgf://" + CGF_PATH
 
@@ -72,9 +77,18 @@ def ensure_stone(c, verbose=True):
               {"sub_id": STONE_PREFAB, "name": "baium_stone", "comment": "baium_stone"})
         added.append(f"models {STONE_MODEL} (PrefabModel -> prefab {STONE_PREFAB})")
     if not has(c, "npcs", STONE_NPC):
+        # v1.5.2: inert AI, matching every stock PrefabModel (lootbox pattern).
+        # Cloning 8000013 wholesale inherited ai_file_id 13 'roaming' +
+        # aggression 't'; a PrefabModel has no actor_models/stance row, so the
+        # server's 1.0 m/s speed fallback made the "stone" wander back and
+        # forth. ai 25 = 'dummy' (the lootbox AI -- no movement, no attacks),
+        # aggression 'f' = passive. AI is server-side, but the field is kept
+        # consistent in both DBs so the rows never disagree.
         clone(c, "npcs", NPC_SRC, STONE_NPC,
-              {"name": "BaiumStone", "model_id": STONE_MODEL})
-        added.append(f"npcs {STONE_NPC} 'BaiumStone' (model {STONE_MODEL})")
+              {"name": "BaiumStone", "model_id": STONE_MODEL,
+               "ai_file_id": STONE_AI_FILE, "aggression": "f"})
+        added.append(f"npcs {STONE_NPC} 'BaiumStone' (model {STONE_MODEL}, "
+                     f"ai {STONE_AI_FILE} dummy, passive)")
     if verbose:
         print("  " + ("; ".join(added) if added else "(already registered)"))
     return added

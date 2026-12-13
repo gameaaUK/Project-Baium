@@ -92,11 +92,18 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
     npcs 8000014 -> models 8000011 (sub_type PrefabModel)
       -> prefab_models / prefab_elements 8000011
          file_path = cgf://objects/characters/monster/baium/baium_statue/baium_stone.cgf
-  register_baium_stone.py builds that chain (it clones npc 8000013 so the stone
-  keeps Baium's scale/faction/AI; every id is NEW -- 8000012/8000013 and all
-  juggernaut records are untouched).  The patcher runs it from inside
-  migrate_baium_statue_db.py, so an ordinary BaiumPatcher.cmd registers it.
+  register_baium_stone.py builds that chain (it clones npc 8000013 for Baium's
+  scale/faction, then forces the stock inert AI -- ai_file_id 25 'dummy' +
+  aggression 'f', the lootbox pattern -- so the stone never wanders; every id
+  is NEW -- 8000012/8000013 and all juggernaut records are untouched).  The
+  patcher runs it from inside migrate_baium_statue_db.py, so an ordinary
+  BaiumPatcher.cmd registers it.
   Rollback: register_baium_stone.py --rollback (deletes just those 4 rows).
+  v1.5.2 note: an earlier build cloned 8000013's boss AI ('roaming',
+  aggressive) wholesale; in-game the stone paced back and forth at the 1.0 m/s
+  fallback speed.  Existing installs: re-run BaiumPatcher.cmd (it self-updates)
+  -- the server-side row was fixed in place on 2026-12-13; a fresh client DB
+  now gets the inert AI at registration time.
 
   baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
   skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
