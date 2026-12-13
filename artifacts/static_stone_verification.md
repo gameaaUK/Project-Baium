@@ -11,8 +11,8 @@ Path prefix: `patcher/assets/objects/characters/monster/baium/baium_statue/`
 | File | Bytes | md5 |
 |---|---|---|
 | `baium_stone.cgf` | 249,120 | `ebf15c46de181265858ec718c0ec37e6` |
-| `baium_statue.mtl` | 3,016 | `c7673bcfd3805600a09f37819305654b` |
-| `baium_stone.mtl` (same-content copy) | 3,016 | `c7673bcfd3805600a09f37819305654b` |
+| `baium_statue.mtl` | 2,530 | `c7673bcfd3805600a09f37819305654b` |
+| `baium_stone.mtl` (same-content copy) | 2,530 | `c7673bcfd3805600a09f37819305654b` |
 | `baium_statue_df.dds` | 1,398,232 | `2b2018130b8bc15efccbcbab98f8076c` |
 | `baium_statue_sp.dds` | 1,398,232 | `de3e50576c84507e2904b583982a3fad` |
 | `baium_statue_ddn.dds` | 1,398,232 | `ec33cd991ab5ab1bd5635b40ce6a96b7` |
