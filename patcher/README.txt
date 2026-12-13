@@ -119,6 +119,16 @@ BAIUM STONE (static dormant form, v1.5.x): registered automatically by the
   clean.  The previous .cgf is kept as variants\stone_f2_flags2\ for the next
   bisect step if the stock layout still crashes.
 
+  v1.5.4 MANIFEST FIX: the v1.5.3 MANIFEST.txt was regenerated BEFORE the
+  v1.5.3 README edit, so its README.txt md5 was stale.  The self-update
+  verifies each download against the manifest and ABORTS the refresh at the
+  first mismatch -- it stopped at README.txt (entry 6 of 45), leaving the old
+  code + assets in place and the pak un-synced (a 15:27-style run shows
+  "md5 mismatch after download: README.txt", "asset self-check: 8/8",
+  "pak: ... UP-TO-DATE", and a 3 PASS / 1 FAIL result).  Manifest regenerated
+  with all entries verified; re-run the patcher TWICE (first refreshes files,
+  second applies them) and expect "10/10" + a pak sync line, not UP-TO-DATE.
+
   baium_stone.cgf is the baium_statue.chr geometry with every 0xACDC* skeleton/
   skinning chunk and the BoneMap stream removed and the Mesh BoneMap pointer
   zeroed -- same silhouette, materials and textures, but static.  Its MtlName
