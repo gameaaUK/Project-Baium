@@ -22,6 +22,7 @@ import struct, sys
 
 MtlName_TYPE = 0xCCCC0014
 SourceInfo_TYPE = 0xCCCC0013
+Node_TYPE = 0xCCCC000B
 OLD_NAME = b"baium_statue"
 NEW_NAME = b"baium_awakened_static"
 
@@ -42,7 +43,7 @@ def main():
     for k, c in enumerate(chunks):
         end = chunks[k + 1]["off"] if k + 1 < n else len(b)
         c["pay"] = b[c["off"] + (0 if c["cid"] == 0 else 16):end]
-    mtlnames = srcinfo = 0
+    mtlnames = srcinfo = nodenames = 0
     for c in chunks:
         if c["t"] == MtlName_TYPE:
             pay = c["pay"]
@@ -57,6 +58,15 @@ def main():
                 c["pay"] = c["pay"].replace(b"baium_stone.cgf",
                                             b"baium_awakened_static.cgf")
                 srcinfo += 1
+        elif c["t"] == Node_TYPE:
+            # v1.5.7: restore the MtlName==Node-name convention (every shipped
+            # .chr/.cgf carries both) in case the client keys material lookup
+            # off the node name. The node name sits at payload offset 0.
+            z = c["pay"].index(b"\x00", 0)
+            old = c["pay"][:z]
+            assert old == OLD_NAME, f"unexpected Node name {old!r} id={c['cid']}"
+            c["pay"] = NEW_NAME + b"\x00" + c["pay"][z + 1:]
+            nodenames += 1
     assert mtlnames == 2, f"expected 2 MtlName chunks, found {mtlnames}"
     # rebuild: header + table (fresh offsets) + chunks (fresh embedded headers)
     body = bytearray()
@@ -76,7 +86,7 @@ def main():
     o += body
     open(out, "wb").write(bytes(o))
     print(f"wrote {out} ({len(o)} B): MtlName x{mtlnames} -> {NEW_NAME.decode()}"
-          f", SourceInfo rewritten: {srcinfo}")
+          f", SourceInfo rewritten: {srcinfo}, Node names: {nodenames}")
     # verify: re-parse, bounds, MtlName strings, geometry payloads unchanged
     b2 = open(out, "rb").read()
     _, _, to2, n2 = (lambda h: (h[0], h[1], h[2], h[3]))(
