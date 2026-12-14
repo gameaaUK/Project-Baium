@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""register_baium_actormodel.py -- v1.5.15: build NEW Baium ActorModels for
-8000016 (stone) and 8000017 (boss) -- NOT a juggernaut replica.
+"""register_baium_actormodel.py -- v1.5.17: rebuild 8000016 (stone) + 8000017
+(boss) on a STOCK ActorModel -- the safe default after the custom baium .chr
+crashed the client twice.
 
 Why ActorModel (evidence, 2026-12-14):
   - The client only offers NPC interaction for ActorModels: of every NPC with
@@ -9,42 +10,44 @@ Why ActorModel (evidence, 2026-12-14):
   - Server debug log proof: clicking the PrefabModel stone produced NO
     CSStartInteraction at all -- the client never asks.
   - PrefabModels also render as static objects (no HP bar / level -- the
-    operator's 8000017 observation). 8000012 (juggernaut ActorModel) is the
-    operator's "perfect" reference (HP bar, name, stars).
+    operator's 8000017 observation). ActorModels get the full unit treatment.
 
-Why NOT a replica (operator: "build actormodel new ... not replica"):
-  v1.5.14 cloned actor_models 294 (the juggernaut) and repointed model_file at
-  juggernaut_warrior.cdf -- so 8000016/8000017 RENDERED AS JUGGERNAUTS. Reverted.
-  This build instead clones actor_models 8000009 -- the EXISTING Baium
-  actor_model (baium_statue.cdf profile: monster_full_body.xml anim graph,
-  portrait, physics) -- and repoints model_file at a NEW .cdf
-  (baium_statue_actor.cdf) that carries a real AttachmentList (mainhand /
-  offhand -> item_hand_r / item_hand_l, bones the baium .chr actually has).
-  The old baium_statue.cdf (8000013's, empty AttachmentList) is left untouched
-  so 8000013 is not affected.
+Why a STOCK model now (operator, after v1.5.16 crashed: "DO NOT USE ANY
+JUGERNAUT actormodel ... DO NOT USE 80012 or 80013 ... if there is a default
+use it"):
+  - v1.5.15 (baium .chr, 205 L2 bones) CRASHED. v1.5.16 rebuilt the same
+    statue mesh on the AA JUGGERNAUT skeleton (112 bones, rigid-bound) and it
+    CRASHED too. The crash survived both skeletons, so the suspect is the
+    custom baium MESH/skinning, not the skeleton.
+  - The operator rejects the juggernaut and 8000012/8000013 as sources and says
+    to use a DEFAULT if one exists. A stock vanilla ActorModel is exactly that:
+    it ships with the client and renders for stock NPCs today.
+  - Chosen default: actor_models 312 gargoyle_big -- a winged stone colossus,
+    the closest vanilla model to Baium (a winged stone statue), used by 8 stock
+    NPCs so it is proven to render. NOT the juggernaut, NOT 8000012/8000013-
+    derived. (stonegolem 46 / irongolem 146 / gargoyle 325 are the other proven
+    stone-boss candidates if the operator prefers a different look.)
 
 What changes (per DB; both DBs run the same migrate):
-  assets: NEW baium_statue_actor.cdf (patcher assets dir -> auto-synced to the
-          client game_pak; the server never reads model assets from its pak).
-  actor_models 8000011 (stone) + 8000012 (boss)  NEW -- clones of 8000009 with
-          model_file = baium_statue_actor.cdf.
+  actor_models 8000011 (stone) + 8000012 (boss)  NEW -- verbatim clones of the
+          STOCK gargoyle_big actor_model 312 (model_file, anim graph, physics,
+          portrait inherited unchanged). NO new asset files: gargoyle_big is
+          stock and already in the client game_pak.
   models 8000013 'baium_dormant_stone'  PrefabModel -> ActorModel / 8000011
   models 8000014 'baium_awake_boss'     PrefabModel -> ActorModel / 8000012
-  The old prefab chains (prefab_models/prefab_elements 8000013/8000014 ->
-  baium_stone.cgf / baium_awake.cgf) are ORPHANED, not deleted (rollback path).
+  The custom baium_statue_actor.cdf/.chr/.cal (v1.5.15/16) stay in the assets
+  dir, orphaned (rollback / future gate-B reference).
 
 Unchanged: npcs 8000016 (ai 25 dormant, interaction set 113) and 8000017
 (ai 13 roaming, aggressive, grade 8, LEVEL 60); the "Awaken Baium" skill chain
 (29025 -> special effect 900 npc_transform_swap); 8000012/8000013/8000014/
-8000015 and every juggernaut record.
+8000015 and every stock record.
 
-KNOWN RISK (honest): the baium .chr carries only 57 bones (armor/prop bones +
-Bip01 + item_hand_l/r + eyes), while every stock ActorModel animation graph is
-a full-body biped (monster_full_body.xml x552; 0 of 755 actor_models have an
-empty graph). 8000013 already runs this exact .chr + graph and crashes, so if
-the crash is the bone mismatch this build can still crash -- the new .cdf only
-removes the empty-AttachmentList suspect. The durable fix is the .chr skeleton
-rebuild / L2 animation backport (gate B, deferred by the operator).
+NOTE: this is a PLACEHOLDER look (a gargoyle, not the L2 Baium statue) -- the
+reliable default: it renders and gives interaction + the full unit frame.
+Restoring the true Baium appearance = fix the custom .chr mesh/skinning (gate
+B follow-up: proper per-bone skinning + the L2 animation backport), then
+repoint actor_models 8000011/8000012 (a one-row change).
 
 Rollback: models rows back to PrefabModel (sub_id 8000013/8000014) + delete
 actor_models 8000011/8000012.
@@ -58,12 +61,14 @@ import argparse, os, sqlite3, sys
 
 AM_STONE = 8000011   # NEW actor_model for npc 8000016 (stone)
 AM_BOSS  = 8000012   # NEW actor_model for npc 8000017 (boss)
-AM_SRC   = 8000009   # clone source: the EXISTING Baium actor_model
+AM_SRC   = 312       # STOCK clone source: gargoyle_big -- a winged stone
+                     # colossus, the closest vanilla model to Baium; proven
+                     # (8 stock NPCs use it); NOT the juggernaut, NOT
+                     # 8000012/8000013-derived (operator: "use a default")
 M_STONE  = 8000013   # models row of npc 8000016
 M_BOSS   = 8000014   # models row of npc 8000017
 STONE_NPC = 8000016
 BOSS_NPC  = 8000017
-NEW_CDF  = "objects/characters/monster/baium/baium_statue/baium_statue_actor.cdf"
 STONE_PREFAB_SUB = 8000013
 BOSS_PREFAB_SUB  = 8000014
 
@@ -94,8 +99,8 @@ def convert(c, verbose=True):
     added = []
     for am, m, npc in ((AM_STONE, M_STONE, STONE_NPC), (AM_BOSS, M_BOSS, BOSS_NPC)):
         if not has(c, "actor_models", am):
-            clone(c, "actor_models", AM_SRC, am, {"model_file": NEW_CDF})
-            added.append(f"actor_models {am} (clone of {AM_SRC} -> {NEW_CDF})")
+            clone(c, "actor_models", AM_SRC, am)   # stock profile verbatim
+            added.append(f"actor_models {am} (stock clone of {AM_SRC} gargoyle_big)")
         r = c.execute("SELECT sub_type,sub_id FROM models WHERE id=?", (m,)).fetchone()
         if r and (r[0] != "ActorModel" or r[1] != am):
             c.execute("UPDATE models SET sub_type='ActorModel',sub_id=? WHERE id=?",

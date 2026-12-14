@@ -338,3 +338,24 @@ MANIFEST.txt, VERSION.
   8000016 -> does it render as the BAIUM statue without crashing + show
   "Awaken Baium"? CAVEAT: rigid bind = the boss slides when moving (no
   deformation) until the L2 animation backport adds proper skinning + anims.
+
+  v1.5.17 (2026-12-14): 8000016/8000017 rebuilt on a STOCK ActorModel (the
+  default). Operator, after v1.5.16 crashed: "DO NOT USE ANY JUGERNAUT
+  actormodel ... delete 8000016 and 8000017 and start new ... DO NOT USE
+  80012 or 80013 ... if there is a default use it." v1.5.15 (baium .chr, L2
+  bones) AND v1.5.16 (the same statue mesh on the juggernaut skeleton) both
+  crashed -- the crash survived both skeletons, so the suspect is the custom
+  baium MESH/skinning, not the skeleton. So use a stock default:
+  register_baium_actormodel.py now clones actor_models 312 (gargoyle_big -- a
+  winged stone colossus, the closest vanilla model to Baium, used by 8 stock
+  NPCs so it is PROVEN to render; NOT the juggernaut, NOT 80012/80013-derived)
+  into 8000011 (stone) + 8000012 (boss) and rewires models 8000013/8000014 to
+  ActorModel. NO new asset files (gargoyle_big is already in the client pak).
+  Copy-tested (apply x2 idempotent, rollback clean); server applied + verified.
+  This is a PLACEHOLDER look (a gargoyle, not the L2 Baium statue) -- the
+  reliable default: it renders + gives interaction + the full unit frame.
+  Restoring the true Baium look = fix the custom .chr mesh/skinning (gate-B
+  follow-up) then repoint actor_models 8000011/8000012 (one row). Other proven
+  stock stone-boss defaults if preferred: stonegolem (46), irongolem (146),
+  gargoyle (325). TEST: patcher (twice, v1.5.17) -> restart -> /spawn npc
+  8000016 -> should render (a gargoyle), NOT crash, + show "Awaken Baium".
