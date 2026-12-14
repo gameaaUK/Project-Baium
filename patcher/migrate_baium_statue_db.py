@@ -186,6 +186,8 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     register_baium_awakened_boss.apply(db)   # docs/14 gate A2: awakened boss 8000017
     import register_baium_awaken_interaction
     register_baium_awaken_interaction.apply(db)   # docs/14 gate A1: "Awaken Baium" interaction chain
+    import register_baium_actormodel
+    register_baium_actormodel.apply(db)   # v1.5.14: PrefabModel -> ActorModel (interaction + full unit UI)
     status(db)
     print("APPLY_DONE")
 
@@ -213,6 +215,8 @@ def rollback(db):
     register_baium_awakened_boss.rollback(db)   # remove the awakened boss chain (docs/14 A2)
     import register_baium_awaken_interaction
     register_baium_awaken_interaction.rollback(db)   # remove the awaken interaction chain (docs/14 A1)
+    import register_baium_actormodel
+    register_baium_actormodel.rollback(db)   # revert the ActorModel conversion (v1.5.14)
     print("ROLLBACK_DONE")
 
 def promote(db):

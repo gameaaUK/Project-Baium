@@ -1,16 +1,21 @@
 # 14 — NPC 8000016: interactive stone → awakened boss (design + gate A0)
 
-Status: **gates A0 CONFIRMED + A1/A2 BUILT (2026-12-13/14, patcher v1.5.11)** —
+Status: **gates A0 CONFIRMED + A1/A2 BUILT + v1.5.14 ActorModel conversion** —
 A0: NPC 8000016 'BaiumDormantStone' confirmed rendering in-client ("8000016
 spawns correctly"). A1: the "Awaken Baium" interaction chain is registered
 (skill 29025 + effect chain type 900 + set 113 + option 141 wired to the
 stone) and the ENGINE half exists — special effect 900 `npc_transform_swap`
 in the server binary (unit_actions.rs): despawn the stone, spawn the boss at
 its transform (no runtime morph exists). A2: NPC 8000017 'BaiumAwakenedBoss'
-registered (8000012's combat profile + its own baium_awake.cgf chain, grade
-8). Client test of A1/A2 pending. Gates A3 (combat with the static model)
-and B (animated form) remain design-only. Per the standing stop rule:
-8000012/8000013/8000014/8000015 stay untouched.
+registered (8000012's combat profile, grade 8, LEVEL 60, ai 13 roaming per
+the operator). **v1.5.14 (operator decision)**: 8000016 + 8000017 converted
+from PrefabModel to ActorModel (new actor_models 8000010 = clone of the
+working juggernaut profile 294) because the client only gives interaction
+affordance + the full unit frame (HP bar/level/grade) to ActorModels —
+evidence: 142/142 stock interaction NPCs are ActorModels and the server debug
+log shows the PrefabModel stone never receives a CSStartInteraction. 8000013
+stays parked/untouched; the L2 animation backport later repoints actor_models
+8000010. Client test of the converted pair pending.
 
 ## 1. Goal (operator's words, 2026-12-13)
 

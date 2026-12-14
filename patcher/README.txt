@@ -275,3 +275,25 @@ MANIFEST.txt, VERSION.
   (lineage/l2-kamael/DefaultComponent/Animations/LineageMonsters*.ukx); the
   .cal currently runs the juggernaut shim; the brown .chr material rename is
   the proven fixed-64-byte Node-chunk technique.
+
+  v1.5.14 (2026-12-14): ActorModel conversion for 8000016 + 8000017 (the
+  operator's call: "change 8000016 and 17 to actormodel ... interactive to
+  8000016 ... 8000017 roaming ... animation backporting later"; 8000013 stays
+  parked/untouched). Why: the client only offers NPC interaction for
+  ActorModels (142/142 stock interaction NPCs are ActorModels; the ONLY
+  PrefabModel with a set in the whole DB is our own 8000016), and the server
+  debug log proved the PrefabModel stone never receives a CSStartInteraction
+  at all. PrefabModels also render as static objects (no HP bar / level --
+  the operator's 8000017 observation); 8000012 (juggernaut ActorModel) is the
+  "perfect" reference. register_baium_actormodel.py: NEW actor_models 8000010
+  (clone of the working juggernaut profile 294: juggernaut_warrior.cdf +
+  monster_full_body.xml anim graph + portrait + physics) and models 8000013 /
+  8000014 rewired to ActorModel/8000010. The old prefab chains are ORPHANED,
+  not deleted (rollback path + gate B reference). Unchanged: 8000016 (ai 25
+  dormant, interaction set 113), 8000017 (ai 13 roaming, aggressive, grade 8,
+  LEVEL 60), the skill 29025 chain, effect 900, every other NPC. The later
+  animation backport (L2 Baium anims onto a working Baium .chr) will be a
+  one-row repoint of actor_models 8000010. TEST: patcher (twice) -> restart
+  client -> /spawn npc 8000016 -> the interaction menu must now appear
+  ("Awaken Baium") -> choose it -> the stone is replaced by the roaming boss
+  with a full target frame (HP bar, LEVEL 60).
