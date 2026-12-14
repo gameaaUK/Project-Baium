@@ -54,13 +54,16 @@ chains), so launcher-sync players get the same working client. What remains:
    `/spawn`-only until then (the 8000013 entry sits commented out at
    X 9615 Y 10358; north = +Y).
 2. **NPC 8000016 — interactive stone → awakened boss**: the design of record is
-   `14-interactive-stone-awakening.md` (evidence base, build gates A0–A3, and
-   open questions Q1–Q4: the "3 stars" mapping, the stone's world position,
-   the two-template entity replacement, boss disposition/loot). **Gate A0 is
-   BUILT + server-applied (2026-12-13, patcher v1.5.10)**: npcs 8000016
-   'BaiumDormantStone' → models/prefab 8000013 → baium_stone.cgf, inert;
-   client test pending (`/spawn npc 8000016`). Gates A1–A3 start on operator
-   approval; nothing beyond A0 is applied.
+   `14-interactive-stone-awakening.md`. **A0 CONFIRMED** ("8000016 spawns
+   correctly", 2026-12-13). **A1+A2 BUILT (2026-12-14, patcher v1.5.11 +
+   server binary)**: the "Awaken Baium" interaction chain (skill 29025 →
+   effect chain → special type 900 `npc_transform_swap` in the server:
+   despawn the stone, spawn the boss at its transform) + NPC 8000017
+   'BaiumAwakenedBoss' (8000012's combat profile + its own baium_awake.cgf
+   chain, grade 8 = the Q1 proposal). Client test pending: `/spawn npc
+   8000017` (boss standalone) then interact with a spawned 8000016 → choose
+   "Awaken Baium". A3 (combat with the static model) + Q2–Q4 (world position,
+   loot, disposition tweaks) remain open.
 3. Animated awakened (8000013 `.chr`): PARKED per the user ("come back
    later") — deeper fault (.cdf/anim/skeleton layer). When revisited, the gate
    B procedure in `14` §4 applies (repoint 8000017's model chain at the fixed

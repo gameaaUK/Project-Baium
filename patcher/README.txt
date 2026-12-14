@@ -221,3 +221,26 @@ MANIFEST.txt, VERSION.
   (expect a grey, motionless stone exactly like 8000014). The interaction
   trigger (stone -> awakened boss swap) is gate A1 and later -- see
   docs/14-interactive-stone-awakening.md; not part of this version.
+
+  v1.5.11 (2026-12-14): docs/14 GATES A1+A2 -- the awakening itself.
+  Two new registration scripts (hooked into migrate apply/rollback):
+  - register_baium_awakened_boss.py: NPC 8000017 'BaiumAwakenedBoss' --
+    clone of 8000012's combat profile (LEVEL 60, ai 13, aggressive, scale
+    2.0, faction 115) + its OWN PrefabModel chain (models/prefab 8000014 ->
+    baium_awake.cgf, the confirmed-rendering awakened skin) + grade 8 (the
+    docs/14 Q1 proposal for "3 stars epic"; one line to change).
+  - register_baium_awaken_interaction.py: the "Awaken Baium" chain --
+    skill 29025 (clone of instant interaction skill 25216; the client
+    renders it as the stone's interaction option), the effect chain
+    (skill_effects -> effects 'SpecialEffect' -> special_effects type 900,
+    value1=8000016 stone, value2=8000017 boss), interaction set 113 +
+    option 141, and npcs 8000016.npc_interaction_set_id = 113.
+  ENGINE half (server binary, NOT the patcher): special effect 900
+  `npc_transform_swap` (unit_actions.rs) -- resolves the stone (skill target
+  / the caster's interaction object / nearest within 6 m), despawns it, and
+  spawns the boss at the same transform (the engine has no runtime morph).
+  Built + deployed on the server 2026-12-14.
+  TEST: patcher (twice) -> restart client -> /spawn npc 8000017 proves the
+  boss template standalone (gate A2: renders, HP bar, LEVEL 60); then walk
+  to a spawned 8000016, interact, choose "Awaken Baium" -> the stone is
+  replaced by the boss at the same spot (gate A1).
