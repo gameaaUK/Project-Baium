@@ -359,3 +359,20 @@ MANIFEST.txt, VERSION.
   stock stone-boss defaults if preferred: stonegolem (46), irongolem (146),
   gargoyle (325). TEST: patcher (twice, v1.5.17) -> restart -> /spawn npc
   8000016 -> should render (a gargoyle), NOT crash, + show "Awaken Baium".
+
+  v1.5.18 (2026-12-14): GATE B2 PHASE 1 -- crash-isolation test NPC 8000018.
+  v1.5.15/16/17 ALL crashed 8000016 -- including v1.5.17's STOCK proven model
+  (gargoyle_big, 8 live NPCs). So the crash is NOT the mesh; it is 8000016's
+  custom setup (cloned actor_model, ai 25 dummy on an ActorModel, interaction
+  set 113, scale 2.0, rewired models row). register_baium_crash_test.py adds
+  ONE brand-new NPC (8000018 'StonegolemTest') = a verbatim clone of the stock
+  Stonegolem NPC 2257 (model 162 -> ActorModel/46 -> stonegolem.chr, ai 13,
+  aggr t, scale 1.0, faction 115, kind 14, grade 1, NO interaction set) --
+  differing only in id + name. ZERO custom elements: no juggernaut, no baium
+  .chr, no custom CDF, no custom animation, stock AI + stock scale. If 8000018
+  renders: the stock ActorModel instantiates through a new NPC, so the crash
+  lives in 8000016's setup (then add the suspects back one at a time). If it
+  crashes: the registration path / client itself, isolated before any baium
+  asset exists. Copy-tested (apply x2, clean rollback); server applied;
+  8000012-8000017 untouched. TEST: patcher (twice) -> restart -> /spawn npc
+  8000018.
