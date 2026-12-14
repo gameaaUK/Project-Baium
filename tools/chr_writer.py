@@ -25,8 +25,25 @@ import json, struct, zlib, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-REF = os.path.join(ROOT, "original/juggernaut_warrior.chr")
-SRC_GLTF = os.path.join(ROOT, "umodel_export/baium_npc_m00.gltf")
+
+
+def _first_existing(cands):
+    for c in cands:
+        if os.path.exists(c):
+            return c
+    return cands[0]
+
+
+# assets moved between working dirs over the phases; resolve to whichever exists
+REF = _first_existing([
+    os.path.join(ROOT, "original/juggernaut_warrior.chr"),
+    os.path.join(ROOT, "..", "lineage/baium/original/juggernaut_warrior.chr"),
+])
+SRC_GLTF = _first_existing([
+    os.path.join(ROOT, "umodel_export/baium_npc_m00.gltf"),
+    os.path.join(ROOT, "data/umodel_export/baium_npc_m00.gltf"),
+    os.path.join(ROOT, "..", "lineage/baium/umodel_export/baium_npc_m00.gltf"),
+])
 SRC_BIN = SRC_GLTF.replace(".gltf", ".bin")
 OUT = os.path.join(HERE, "baium_statue.chr")
 REPORT = os.path.join(HERE, "chr_writer_report.json")

@@ -1,0 +1,1933 @@
+{
+ "summary": {
+  "l2_bones": 205,
+  "aa_bones": 108,
+  "weighted_l2_bones": 149,
+  "unused_l2_bones": 56,
+  "class_counts": {
+   "exact_functional_match": 27,
+   "rename_required": 22,
+   "unused_by_dormant_statue": 56,
+   "cosmetic_ornamental_weighted": 98,
+   "l2_specific_weighted": 2
+  },
+  "aa_only_bones_to_add": [
+   "Bip01 Hit",
+   "Bip01 L Heel",
+   "Bip01 L Toe01",
+   "Bip01 L Toe11",
+   "Bip01 L Toe21",
+   "Bip01 R Heel",
+   "Bip01 R Toe01",
+   "Bip01 R Toe11",
+   "Bip01 R Toe21",
+   "Bip01 Spine0",
+   "bone_Spine1_iron_c1",
+   "bone_Spine1_iron_c10",
+   "bone_Spine1_iron_c2",
+   "bone_Spine1_iron_c3",
+   "bone_Spine1_iron_c4",
+   "bone_Spine1_iron_c5",
+   "bone_Spine1_iron_c6",
+   "bone_Spine1_iron_c7",
+   "bone_Spine1_iron_c8",
+   "bone_Spine1_iron_c9",
+   "bone_Spine1_iron_ft1",
+   "bone_Spine1_iron_ft2",
+   "bone_Spine_kyte_c1",
+   "bone_Spine_kyte_c2",
+   "bone_Spine_kyte_c3",
+   "bone_Spine_kyte_c4",
+   "bone_arm_corselet_lt1",
+   "bone_arm_corselet_rt1",
+   "bone_arm_iron_lt1",
+   "bone_arm_iron_lt10",
+   "bone_arm_iron_lt2",
+   "bone_arm_iron_lt3",
+   "bone_arm_iron_lt4",
+   "bone_arm_iron_lt5",
+   "bone_arm_iron_lt6",
+   "bone_arm_iron_lt7",
+   "bone_arm_iron_lt8",
+   "bone_arm_iron_lt9",
+   "bone_arm_iron_rt1",
+   "bone_arm_iron_rt10",
+   "bone_arm_iron_rt2",
+   "bone_arm_iron_rt3",
+   "bone_arm_iron_rt4",
+   "bone_arm_iron_rt5",
+   "bone_arm_iron_rt6",
+   "bone_arm_iron_rt7",
+   "bone_arm_iron_rt8",
+   "bone_arm_iron_rt9",
+   "bone_pelvis_skirt_lt1",
+   "bone_pelvis_skirt_lt2",
+   "bone_pelvis_skirt_lt3",
+   "bone_pelvis_skirt_lt4",
+   "bone_pelvis_skirt_lt5",
+   "bone_pelvis_skirt_rt1",
+   "bone_pelvis_skirt_rt2",
+   "bone_pelvis_skirt_rt3",
+   "bone_pelvis_skirt_rt4",
+   "bone_pelvis_skirt_rt5",
+   "item_arm_l",
+   "item_back_c",
+   "item_back_l",
+   "item_back_r",
+   "item_bow_l",
+   "item_hand_l",
+   "item_hand_r",
+   "item_side_l",
+   "item_side_r",
+   "item_staff_l"
+  ],
+  "aa_only_count": 68
+ },
+ "bones": [
+  {
+   "joint_node": 1,
+   "name": "Bip01",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01"
+  },
+  {
+   "joint_node": 2,
+   "name": "Bip01 Pelvis",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 Pelvis"
+  },
+  {
+   "joint_node": 3,
+   "name": "Bip01 Spine",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 Spine"
+  },
+  {
+   "joint_node": 4,
+   "name": "Bip01 Spine1",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 Spine1"
+  },
+  {
+   "joint_node": 5,
+   "name": "bip01 spine2",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 6,
+   "name": "Bip01 Neck",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 Neck"
+  },
+  {
+   "joint_node": 7,
+   "name": "Bip01 head",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": true,
+   "aa_canonical": "Bip01 Head"
+  },
+  {
+   "joint_node": 8,
+   "name": "Bip01 HeadNub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 9,
+   "name": "Bip01 Ponytail1",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 10,
+   "name": "Bip01 Ponytail11",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 11,
+   "name": "Bip01 Ponytail1Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 12,
+   "name": "Bone111",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 13,
+   "name": "Bone112",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 14,
+   "name": "Bone107",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 15,
+   "name": "Bone110",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 16,
+   "name": "Bone108",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 17,
+   "name": "Bone109",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 18,
+   "name": "Bone115",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 19,
+   "name": "Bone01",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 20,
+   "name": "Bone02",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 21,
+   "name": "Bone03",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 22,
+   "name": "Bone04",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 23,
+   "name": "Bone05",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 24,
+   "name": "Bone06",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 25,
+   "name": "Bone07",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 26,
+   "name": "Bone08",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 27,
+   "name": "Bone09",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 28,
+   "name": "Bone10",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 29,
+   "name": "Bone11",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 30,
+   "name": "Bone12",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 31,
+   "name": "Bone61",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 32,
+   "name": "Bone62",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 33,
+   "name": "Bone63",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 34,
+   "name": "Bone64",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 35,
+   "name": "Bone65",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 36,
+   "name": "Bone66",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 37,
+   "name": "Bone67",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 38,
+   "name": "Bone68",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 39,
+   "name": "Bone69",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 40,
+   "name": "Bone70",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 41,
+   "name": "Bone71",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 42,
+   "name": "Bone72",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 43,
+   "name": "Bone49",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 44,
+   "name": "Bone50",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 45,
+   "name": "Bone51",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 46,
+   "name": "Bone52",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 47,
+   "name": "Bone53",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 48,
+   "name": "Bone54",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 49,
+   "name": "Bone55",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 50,
+   "name": "Bone56",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 51,
+   "name": "Bone57",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 52,
+   "name": "Bone58",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 53,
+   "name": "Bone59",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 54,
+   "name": "Bone60",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 55,
+   "name": "Bone25",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 56,
+   "name": "Bone26",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 57,
+   "name": "Bone27",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 58,
+   "name": "Bone28",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 59,
+   "name": "Bone29",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 60,
+   "name": "Bone30",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 61,
+   "name": "Bone31",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 62,
+   "name": "Bone32",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 63,
+   "name": "Bone33",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 64,
+   "name": "Bone34",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 65,
+   "name": "Bone35",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 66,
+   "name": "Bone36",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 67,
+   "name": "Bone73",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 68,
+   "name": "Bone74",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 69,
+   "name": "Bone75",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 70,
+   "name": "Bone76",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 71,
+   "name": "Bone77",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 72,
+   "name": "Bone78",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 73,
+   "name": "Bone79",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 74,
+   "name": "Bone80",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 75,
+   "name": "Bone81",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 76,
+   "name": "Bone82",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 77,
+   "name": "Bone83",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 78,
+   "name": "Bone84",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 79,
+   "name": "Bone13",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 80,
+   "name": "Bone14",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 81,
+   "name": "Bone15",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 82,
+   "name": "Bone16",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 83,
+   "name": "Bone17",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 84,
+   "name": "Bone18",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 85,
+   "name": "Bone19",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 86,
+   "name": "Bone20",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 87,
+   "name": "Bone21",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 88,
+   "name": "Bone22",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 89,
+   "name": "Bone23",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 90,
+   "name": "Bone24",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 91,
+   "name": "Bone37",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 92,
+   "name": "Bone38",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 93,
+   "name": "Bone39",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 94,
+   "name": "Bone40",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 95,
+   "name": "Bone41",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 96,
+   "name": "Bone42",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 97,
+   "name": "Bone43",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 98,
+   "name": "Bone44",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 99,
+   "name": "Bone45",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 100,
+   "name": "Bone46",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 101,
+   "name": "Bone47",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 102,
+   "name": "Bone48",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 103,
+   "name": "Bone91",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 104,
+   "name": "Bone92",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 105,
+   "name": "Bone106",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 106,
+   "name": "Bone105",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 107,
+   "name": "Bone113",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 108,
+   "name": "Bone114",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 109,
+   "name": "Bone89",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 110,
+   "name": "Bone90",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 111,
+   "name": "Bone104",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 112,
+   "name": "Bone99",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 113,
+   "name": "Bone103",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 114,
+   "name": "Bone100",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 115,
+   "name": "Bone95",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 116,
+   "name": "Bone96",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 117,
+   "name": "Bone93",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 118,
+   "name": "Bone94",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 119,
+   "name": "Bone97",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 120,
+   "name": "Bone98",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 121,
+   "name": "Bone102",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 122,
+   "name": "Bone101",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 123,
+   "name": "Bip01 L Clavicle",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Clavicle"
+  },
+  {
+   "joint_node": 124,
+   "name": "Bip01 L UpperArm",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L UpperArm"
+  },
+  {
+   "joint_node": 125,
+   "name": "Bip01 L Forearm",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Forearm"
+  },
+  {
+   "joint_node": 126,
+   "name": "Bip01 L Hand",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Hand"
+  },
+  {
+   "joint_node": 127,
+   "name": "Bip01 L Finger0",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger0"
+  },
+  {
+   "joint_node": 128,
+   "name": "Bip01 L Finger01",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger01"
+  },
+  {
+   "joint_node": 129,
+   "name": "Bip01 L Finger0Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 130,
+   "name": "Bip01 L Finger1",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger1"
+  },
+  {
+   "joint_node": 131,
+   "name": "Bip01 L Finger11",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger11"
+  },
+  {
+   "joint_node": 132,
+   "name": "Bip01 L Finger1Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 133,
+   "name": "Bip01 L Finger2",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger2"
+  },
+  {
+   "joint_node": 134,
+   "name": "Bip01 L Finger21",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Finger21"
+  },
+  {
+   "joint_node": 135,
+   "name": "Bip01 L Finger2Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 136,
+   "name": "Bip01 L Finger3",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 137,
+   "name": "Bip01 L Finger31",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 138,
+   "name": "Bip01 L Finger3Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 139,
+   "name": "Bip01 L Finger4",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 140,
+   "name": "Bip01 L Finger41",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 141,
+   "name": "Bip01 L Finger4Nub",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 142,
+   "name": "Shield Bone",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 143,
+   "name": "Bow Bone",
+   "class": "l2_specific_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 144,
+   "name": "Bip01 R Clavicle",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Clavicle"
+  },
+  {
+   "joint_node": 145,
+   "name": "Bip01 R UpperArm",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R UpperArm"
+  },
+  {
+   "joint_node": 146,
+   "name": "Bip01 R Forearm",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Forearm"
+  },
+  {
+   "joint_node": 147,
+   "name": "Bip01 R Hand",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Hand"
+  },
+  {
+   "joint_node": 148,
+   "name": "Bip01 R Finger0",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger0"
+  },
+  {
+   "joint_node": 149,
+   "name": "Bip01 R Finger01",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger01"
+  },
+  {
+   "joint_node": 150,
+   "name": "Bip01 R Finger0Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 151,
+   "name": "Bip01 R Finger1",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger1"
+  },
+  {
+   "joint_node": 152,
+   "name": "Bip01 R Finger11",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger11"
+  },
+  {
+   "joint_node": 153,
+   "name": "Bip01 R Finger1Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 154,
+   "name": "Bip01 R Finger2",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger2"
+  },
+  {
+   "joint_node": 155,
+   "name": "Bip01 R Finger21",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Finger21"
+  },
+  {
+   "joint_node": 156,
+   "name": "Bip01 R Finger2Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 157,
+   "name": "Bip01 R Finger3",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 158,
+   "name": "Bip01 R Finger31",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 159,
+   "name": "Bip01 R Finger3Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 160,
+   "name": "Bip01 R Finger4",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 161,
+   "name": "Bip01 R Finger41",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 162,
+   "name": "Bip01 R Finger4Nub",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 163,
+   "name": "Sword Bone",
+   "class": "l2_specific_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 164,
+   "name": "Bip01 L Thigh",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Thigh"
+  },
+  {
+   "joint_node": 165,
+   "name": "Bip01 L Calf",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Calf"
+  },
+  {
+   "joint_node": 166,
+   "name": "Bip01 L Foot",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Foot"
+  },
+  {
+   "joint_node": 167,
+   "name": "Bip01 L Toe0",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Toe0"
+  },
+  {
+   "joint_node": 168,
+   "name": "Bip01 L Toe0Nub",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Toe0Nub"
+  },
+  {
+   "joint_node": 169,
+   "name": "Bip01 L Toe1",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Toe1"
+  },
+  {
+   "joint_node": 170,
+   "name": "Bip01 L Toe1Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 171,
+   "name": "Bip01 L Toe2",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 L Toe2"
+  },
+  {
+   "joint_node": 172,
+   "name": "Bip01 L Toe2Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 173,
+   "name": "Bip01 L Toe3",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 174,
+   "name": "Bip01 L Toe3Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 175,
+   "name": "Bone126",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 176,
+   "name": "Bone127",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 177,
+   "name": "Bone124",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 178,
+   "name": "Bone125",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 179,
+   "name": "Bone122",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 180,
+   "name": "Bone123",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 181,
+   "name": "Bip01 R Thigh",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Thigh"
+  },
+  {
+   "joint_node": 182,
+   "name": "Bip01 R Calf",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Calf"
+  },
+  {
+   "joint_node": 183,
+   "name": "Bip01 R Foot",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Foot"
+  },
+  {
+   "joint_node": 184,
+   "name": "Bip01 R Toe0",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Toe0"
+  },
+  {
+   "joint_node": 185,
+   "name": "Bip01 R Toe0Nub",
+   "class": "exact_functional_match",
+   "weighted": true,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Toe0Nub"
+  },
+  {
+   "joint_node": 186,
+   "name": "Bip01 R Toe1",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Toe1"
+  },
+  {
+   "joint_node": 187,
+   "name": "Bip01 R Toe1Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 188,
+   "name": "Bip01 R Toe2",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": true,
+   "aa_case": false,
+   "aa_canonical": "Bip01 R Toe2"
+  },
+  {
+   "joint_node": 189,
+   "name": "Bip01 R Toe2Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 190,
+   "name": "Bip01 R Toe3",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 191,
+   "name": "Bip01 R Toe3Nub",
+   "class": "rename_required",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 192,
+   "name": "Bone130",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 193,
+   "name": "Bone131",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 194,
+   "name": "Bone128",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 195,
+   "name": "Bone129",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 196,
+   "name": "Bone120",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 197,
+   "name": "Bone121",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 198,
+   "name": "Bone85",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 199,
+   "name": "Bone86",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 200,
+   "name": "Bone118",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 201,
+   "name": "Bone119",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 202,
+   "name": "Bone116",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 203,
+   "name": "Bone117",
+   "class": "cosmetic_ornamental_weighted",
+   "weighted": true,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 204,
+   "name": "Bone87",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  },
+  {
+   "joint_node": 205,
+   "name": "Bone88",
+   "class": "unused_by_dormant_statue",
+   "weighted": false,
+   "aa_exact": false,
+   "aa_case": false,
+   "aa_canonical": null
+  }
+ ]
+}

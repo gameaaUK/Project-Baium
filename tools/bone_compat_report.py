@@ -16,9 +16,9 @@ import json, re, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-GLTF = os.path.join(ROOT, "umodel_export/baium_npc_m00.gltf")
+GLTF = os.path.join(ROOT, "data/umodel_export/baium_npc_m00.gltf")
 GLTB = GLTF.replace(".gltf", ".bin")
-AA_CHR = os.path.join(ROOT, "original/juggernaut_warrior.chr")
+AA_CHR = os.path.join(ROOT, "..", "lineage/baium/original/juggernaut_warrior.chr")
 
 g = json.load(open(GLTF))
 buf = open(GLTB, "rb").read()

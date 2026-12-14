@@ -317,3 +317,24 @@ MANIFEST.txt, VERSION.
   + join-verified. TEST: patcher (twice) -> restart -> /spawn npc 8000016 ->
   does it render as the BAIUM statue (not a juggernaut), does it crash, and
   does the "Awaken Baium" interaction menu now appear?
+
+  v1.5.16 (2026-12-14): GATE B RECONSTRUCTION -- the baium .chr rebuilt on the
+  AA skeleton. The v1.5.15 ActorModel (baium .chr, 205 L2 bones) CRASHED (like
+  8000013): the full-body anim graph (monster_full_body.xml) + the .cal sim
+  reference AA bones absent from the L2 skeleton, and bone_compat_report shows
+  only a partial L2->AA map (68 AA-only bones) -- no clean per-bone remap.
+  Reconstruction (tools/chr_writer_aa.py): keep the baium statue MESH (4309
+  verts / 6676 tris / 2 materials) but give it the AA JUGGERNAUT SKELETON --
+  the reference .chr's CompiledBones / CompiledPhysicalBones / PhysicalProxies
+  chunks copied VERBATIM (112 AA bones, chr-space, exactly what the graph +
+  .cal expect) -- and RIGID-BIND the skin (every vertex -> root Bip01, weight
+  1.0). The graph + .cal now find every bone (no crash) and the statue renders
+  rigid (correct for stone). New data/baium_statue_actor.chr (558,953 B;
+  structurally verified: 21 chunks, all in-bounds), packaged with
+  baium_statue_actor.cal (juggernaut-shim copy) + the .cdf repointed to it.
+  8000013's baium_statue.chr/.cdf/.cal are UNTOUCHED. actor_models 8000011/
+  8000012 already point at baium_statue_actor.cdf (v1.5.15) -- NO db change,
+  NO server restart. TEST: patcher (twice, v1.5.16) -> restart -> /spawn npc
+  8000016 -> does it render as the BAIUM statue without crashing + show
+  "Awaken Baium"? CAVEAT: rigid bind = the boss slides when moving (no
+  deformation) until the L2 animation backport adds proper skinning + anims.

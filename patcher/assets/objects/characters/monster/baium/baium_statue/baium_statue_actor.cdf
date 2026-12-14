@@ -1,5 +1,5 @@
 <CharacterDefinition>
- <Model File="objects/characters/monster/baium/baium_statue/baium_statue.chr"/>
+ <Model File="objects/characters/monster/baium/baium_statue/baium_statue_actor.chr"/>
  <AttachmentList>
   <Attachment AName="mainhand" Type="CA_BONE" AlignBoneAttachment="Bone" BoneName="item_hand_r" Binding="" Flags="1" scale="1.5"/>
   <Attachment AName="offhand"  Type="CA_BONE" AlignBoneAttachment="Bone" BoneName="item_hand_l" Binding="" Flags="1" scale="1.5"/>

@@ -1,0 +1,35 @@
+{
+ "out": "/home/archeage/AAemu/project-baium/data/baium_statue_actor.chr",
+ "size": 558953,
+ "nv": 4309,
+ "ni": 20028,
+ "tris": 6676,
+ "skeleton_bones": 112,
+ "root_index": 0,
+ "root_name": "Bip01",
+ "root_b2w_identity_check": null,
+ "materials": 2,
+ "bounds_chr": {
+  "min": [
+   -0.913,
+   -0.411,
+   -0.609
+  ],
+  "max": [
+   0.913,
+   2.669,
+   3.472
+  ]
+ },
+ "root_b2w": [
+  -0.0,
+  -1.0,
+  0.0,
+  0.0,
+  1.0,
+  -0.0,
+  0.0,
+  -0.0282,
+  0.0
+ ]
+}
