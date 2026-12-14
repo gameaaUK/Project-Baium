@@ -44,13 +44,11 @@ BOSS_PREFAB = 8000014
 BOSS_ELEM   = 8000014
 NPC_SRC      = 8000012     # clone Baium's combat profile (LEVEL 60 boss)
 PREFAB_SRC   = 1416        # clone a known-good PrefabModel models row (lootbox)
-# v1.5.12: ai 15 'hold_position' instead of 8000012's ai 13 'roaming' -- the
-# operator's test showed a roaming PrefabModel boss "moving back and forth
-# like a static image" (a static mesh translating with no animation). Stock
-# precedent for a STATIONARY hostile: npc 10011 (ai 15, aggression t,
-# npc_ai_param_id 0 defaults). The boss now holds the awakening spot and
-# alerts/attacks from there.
-BOSS_AI_FILE = 15          # 'hold_position' AI (stationary, alert/attack)
+# v1.5.13: REVERTED to ai 13 'roaming' per the operator ("i like the roaming
+# revert to roaming") -- the v1.5.12 hold_position experiment (ai 15) was
+# applied and then rolled back on request. The update path below keeps both
+# DBs in agreement with whatever BOSS_AI_FILE is set to.
+BOSS_AI_FILE = 13          # 'roaming' AI (operator preference, v1.5.13)
 BOSS_GRADE   = 8           # docs/14 Q1 proposal (highest attested tier)
 NPC_NAME     = "BaiumAwakenedBoss"
 CGF_PATH     = "objects/characters/monster/baium/baium_statue/baium_awake.cgf"
@@ -106,7 +104,7 @@ def ensure_boss(c, verbose=True):
         r = c.execute("SELECT ai_file_id FROM npcs WHERE id=?", (BOSS_NPC,)).fetchone()
         if r is not None and r[0] != BOSS_AI_FILE:
             c.execute("UPDATE npcs SET ai_file_id=? WHERE id=?", (BOSS_AI_FILE, BOSS_NPC))
-            added.append(f"npcs {BOSS_NPC}.ai_file_id {r[0]} -> {BOSS_AI_FILE} (hold_position)")
+            added.append(f"npcs {BOSS_NPC}.ai_file_id {r[0]} -> {BOSS_AI_FILE} (ai update)")
     if verbose:
         print("  " + ("; ".join(added) if added else "(already registered)"))
     return added

@@ -258,3 +258,20 @@ MANIFEST.txt, VERSION.
   (animated .chr, the parked 8000013). The stone's missing interaction menu
   is under investigation (server side verified: it sends skill 29025; the
   client DB needs the v1.5.11+ rows -- run this patcher twice).
+
+  v1.5.13 (2026-12-14): operator feedback round 2. (1) REVERTED 8000017 to
+  ai 13 'roaming' ("i like the roaming revert to roaming") -- the v1.5.12
+  hold_position experiment is rolled back; the register script's update path
+  keeps both DBs in agreement. (2) The 8000016 stone STILL shows no
+  interaction menu even with the v1.5.11+ client rows applied (the operator's
+  patcher run proves the migration ran -- it changed 8000017's AI). Server
+  side is verified correct (CSStartInteraction -> set 113 -> skill 29025,
+  skill row identical in shape to the PROVEN beauty-salon skill 22780, reach
+  window 5.0 m with the check on by default), so the watchdog now runs the
+  game with targeted DEBUG (aaemu_game::systems::npcs::npc=debug) to capture
+  the arrival/refuse evidence on the next stone click. (3) Next experiment
+  (pending operator confirmation): give 8000017 animation by moving it to the
+  ActorModel (.chr) path -- L2 animation sources located
+  (lineage/l2-kamael/DefaultComponent/Animations/LineageMonsters*.ukx); the
+  .cal currently runs the juggernaut shim; the brown .chr material rename is
+  the proven fixed-64-byte Node-chunk technique.
