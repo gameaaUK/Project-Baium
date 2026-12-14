@@ -109,8 +109,10 @@ On trigger, server-side, atomically:
 
 ```
 npcs 8000017 'BaiumAwakenedBoss'   (clone of 8000012's combat profile)
-  LEVEL 60, ai_file_id 13, aggression 't', scale 2.0, faction 115,
-  base_skill_id 2, npc_grade_id = <Q1 answer, proposal: 8>
+  LEVEL 60, ai_file_id 15 'hold_position' (v1.5.12 — was 13 'roaming', which
+  made the static mesh slide "back and forth like a still image"; stock
+  hostile stationary precedent: npc 10011), aggression 't', scale 2.0,
+  faction 115, base_skill_id 2, npc_grade_id 8 (Q1 proposal)
   └─ models 8000014 (sub_type 'PrefabModel')
        └─ prefab_models/prefab_elements 8000014
             file_path cgf://.../baium_statue/baium_awake.cgf   (proven asset)

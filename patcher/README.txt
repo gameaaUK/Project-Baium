@@ -244,3 +244,17 @@ MANIFEST.txt, VERSION.
   boss template standalone (gate A2: renders, HP bar, LEVEL 60); then walk
   to a spawned 8000016, interact, choose "Awaken Baium" -> the stone is
   replaced by the boss at the same spot (gate A1).
+
+  v1.5.12 (2026-12-14): boss movement fix + test findings. Operator test of
+  A1/A2: BOTH 8000016 and 8000017 spawn visible, no crash (renders CONFIRMED).
+  Negative: the roaming boss (ai 13) moved "back and forth like a static
+  image" (a static mesh translating with no rotation/animation). Fix:
+  8000017 ai_file_id 13 -> 15 'hold_position' (stationary + alert/attack;
+  stock hostile precedent npc 10011: ai 15, aggression t, param 0 defaults).
+  register_baium_awakened_boss.py gained an update path migrating existing
+  rows, so both DBs agree on re-run. Remaining cosmetic gaps are inherent to
+  the static PrefabModel form (no limb animation; the converted model has no
+  hair bone -- bonelodxml lists 'Head' only); the full-polish fix is gate B
+  (animated .chr, the parked 8000013). The stone's missing interaction menu
+  is under investigation (server side verified: it sends skill 29025; the
+  client DB needs the v1.5.11+ rows -- run this patcher twice).
