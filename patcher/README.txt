@@ -297,3 +297,23 @@ MANIFEST.txt, VERSION.
   client -> /spawn npc 8000016 -> the interaction menu must now appear
   ("Awaken Baium") -> choose it -> the stone is replaced by the roaming boss
   with a full target frame (HP bar, LEVEL 60).
+
+  v1.5.15 (2026-12-14): NEW BAIUM ActorModels for 8000016 + 8000017 (the
+  operator: "revert what you did in patch 1514 ... build actormodel new ...
+  not replica"). v1.5.14 cloned the JUGGERNAUT actor_model (294), so 16/17
+  rendered as juggernauts -- REVERTED (models back to PrefabModel, actor_models
+  8000010 removed). The new build clones actor_models 8000009 (the EXISTING
+  BAIUM actor_model -- baium_statue.cdf profile) into 8000011 (stone) + 8000012
+  (boss) and repoints model_file at a NEW baium_statue_actor.cdf carrying a
+  real AttachmentList (mainhand/offhand -> item_hand_r/item_hand_l -- bones the
+  baium .chr has). That removes the empty-AttachmentList crash suspect WITHOUT
+  touching 8000013's baium_statue.cdf; the .cdf auto-syncs to the client pak.
+  KNOWN RISK: the baium .chr has only 57 bones (armor/prop + Bip01 + hands +
+  eyes) while all 755 stock ActorModels use a full-body anim graph
+  (monster_full_body.xml; 0 empty) -- 8000013 runs this same .chr + graph and
+  crashes, so if the crash is the bone mismatch this build crashes too; the
+  durable fix is the .chr skeleton rebuild / L2 animation backport (gate B,
+  deferred). Copy-tested (apply x2 idempotent, rollback clean); server applied
+  + join-verified. TEST: patcher (twice) -> restart -> /spawn npc 8000016 ->
+  does it render as the BAIUM statue (not a juggernaut), does it crash, and
+  does the "Awaken Baium" interaction menu now appear?
