@@ -1,8 +1,27 @@
-#filepath = animations\monster\stonegolem
+#filepath = animations\nuian\male
+#BaseModelHeight = 2.074
+#AnimModelHeight = 1.037
 
-$AnimEventDatabase = animations\monster\stonegolem\event_database.animevents
-$SoundEventDatabase = animations\monster\stonegolem\sound_event_database.animevents
-$TracksDBH         = animations\monster\stonegolem\stonegolem.dbh
+$AnimEventDatabase = animations\nuian\male\event_database.animevents
+$SoundEventDatabase = animations\nuian\male\sound_event_database.animevents
+$TracksDBH         = animations\monster\anthalon\anthalon.dbh
 
-$Include = objects\characters\global_monster.cal
-$Include = objects\characters\global_monster_weapon.cal
+$Include = objects\characters\global_player.cal
+$Include = objects\characters\global_monster_machinima.cal
+
+#filepath = animations\monster\anthalon
+
+#AnimModelHeight = 2.074
+
+fist_ba_spawn       =     fist\fist_ba_spawn.caf  //  ½ºÆù
+dead_01   =    special\dead_01.caf  //  Á×À½
+
+
+
+
+
+
+
+
+
+
