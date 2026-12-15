@@ -1,61 +1,56 @@
 #!/usr/bin/env python3
-"""register_baium_awake_boss.py -- PHASE 3C.1 authorization: the single
-isolated test NPC 8000019 'BaiumAwakeTest' -- the FIRST in-client test of the
-custom awakened character chain (baium_awake.cdf -> .chr -> .cal -> .mtl ->
-corrected textures) built in Phase 3A/3C.1.
+"""register_baium_awake_boss.py -- PHASE 3C.1 bisect series: test NPC
+8000019 'BaiumAwakeTest' -- the isolated in-client test of the custom
+awakened character chain built in Phase 3A/3C.1.
 
-RETIREMENT (2026-12-15, operator instruction): 8000019 was traced, deleted,
-and left blank -- npcs 8000019 / models 8000015 / actor_models 8000013 removed
-from the server DB, the apply-side wiring replaced by a keep-blank call in
-migrate, and the exclusive assets (baium_awake.chr/.cdf/.cal) pulled from the
-patcher assets (the corrected diffuses + .mtl stay: 8000015's static chain
-uses them). The staging package (repo staging/) keeps the full validated set.
-Re-test path: restore the apply() call here + re-copy the three assets; the
-trace below (and the game_stances finding: stock actors carry 9 stance rows,
-every cloned actor row carries ZERO -- a prime crash suspect for the client)
-is the reference for the next attempt.
+HISTORY: v1.5.19 registered 8000019 with the FULL custom chain (.cdf -> .chr
+-> .cal -> .mtl) -- client crashed; the tooling then failed to capture the
+log. v1.5.20 retired it (traced + deleted + left blank) and the trace found
+suspect #1: game_stances -- every stock actor carries 9 stance rows, every
+cloned actor row carries ZERO. v1.5.21 RE-REGISTERS 8000019 as bisect test
+T1 per operator ("CHR: baium_awake.chr only row -- test one by one"):
 
-Design (docs/10 rule: ONE variable per test cycle):
-  8000018 'StonegolemTest' (GATE B2 phase 1) is the proven control -- a
-  verbatim clone of stock Stone Golem NPC 2257 on the STOCK ActorModel chain,
-  which SPAWNED PERFECT. 8000019 changes exactly ONE dimension against that
-  control: the character chain. Everything else stays verbatim stock:
-    npcs 8000019        = clone of 2257 (ai 13, aggression t, scale 1.0,
-                          stock level/grade/faction/kind, NO interaction set)
-                          overriding ONLY: name + model_id
-    models 8000015      = clone of stock models 162 (ActorModel), overriding
-                          ONLY: sub_id -> 8000013 + identity labels
-    actor_models 8000013 = clone of stock actor_models 46 (Stonegolem),
-                          overriding ONLY: model_file ->
-                          objects/characters/monster/baium/baium_statue/baium_awake.cdf
-                          (animation_graph monster_full_body.xml STAYS -- the
-                          donor's proven graph; portrait/radius/physics stock)
+T1 (this version) -- ONE variable vs the proven 8000018 control:
+    npcs 8000019         = verbatim clone of stock Stone Golem 2257
+                           (ai 13, aggr t, scale 1.0, stock level/grade/
+                           faction/kind, NO interaction set)
+    models 8000015       = clone of stock models 162, sub_id -> 8000013
+    actor_models 8000013 = clone of stock actor_models 46 (Stonegolem) with
+                           ONLY model_file changed:
+                           objects/characters/monster/baium/baium_statue/
+                           baium_awake.chr
+                           -- the .CHR-DIRECT chain, exactly like stock
+                           stonegolem (actor 46 -> stonegolem.chr, NO .cdf).
+                           animation_graph monster_full_body.xml KEPT stock.
+    Assets: baium_awake.chr only (+ the .mtl/textures its own MtlName chunk
+    resolves -- already shipped for 8000015). NO .cdf, NO .cal in this test.
+    KNOWN DEVIATION: stock .chr-direct chains have a same-basename .cal;
+    ours has none -> expect bind-pose rendering (no anim tracks) if it
+    renders, or a chain-resolution soft-fail (yellow ball) if the client
+    requires the .cal. Both outcomes are information, not errors.
 
-The character chain (all files validated in the staging package,
-VERDICT PASS 25 checks, 2026-12-15):
-    baium_awake.cdf  Model File -> baium_awake.chr; AttachmentList
-                     'item hand r'/'item hand l' (the .chr's ACTUAL bone names)
-    baium_awake.chr  94-bone Stonegolem retarget, md5 4e0541fa (Phase 3A
-                     byte-identical), MtlName/Node = 'baium_awake',
-                     PhysicalProxies payload donor-identical
-    baium_awake.cal  byte-copy of donor stonegolem.cal (donor anim binding;
-                     all 5 targets pak-verified)
-    baium_awake.mtl  unchanged (2x HumanSkin, SubMtl1=t00 / SubMtl2=t01)
-    textures         CORRECTED t00/t01_df (Phase 3C.1 approved) + shipped
-                     t00/t01_spec + ddn
+Series plan (one variable per cycle, docs/10 rule):
+    T1 (here): chr-direct, zero stances      -> exonerates/implicates .cdf/.cal
+    T2: + clone the 9 game_stances rows      -> isolates the stance blank
+    T3: MeshSubsets tail fix (Flags=0)       -> isolates the .chr content
+    T4: + .cal (donor byte-copy)             -> isolates the anim binding
+    T5: + .cdf (character definition)        -> isolates the cdf layer
+Interpretation of T1:
+    RENDERS (bind pose ok)  -> the fault was the .cdf/.cal layer or the
+        .cdf->.chr indirection; proceed to T4/T5 to pin which.
+    YELLOW BALL             -> chain resolution soft-fail; the missing .cal
+        (or the .chr) is implicated -- check Game.log, then T2/T4.
+    CRASH (page-aligned AV) -> inside the .chr (MeshSubsets hybrid /
+        skeleton) or the zero-stance init -- proceed to T2 (stances),
+        then T3 (MeshSubsets).
+    INVISIBLE + damageable  -> row present, model load failed (B/C class).
 
-KNOWN RISK FLAG (Phase 18, quantified 2026-12-15 MeshSubsets comparison):
-the staged .chr MeshSubsets = Flags=2 + 2 records + 49-bone u16 array +
-ZERO tail, while every working stock Flags=2 .chr carries a tail (stonegolem
-108 B, juggernaut 78 B -- identical editor-metadata bytes) and the proven
-.cgf-path convention is Flags=0 + records (no array, no tail). The converter
-never reads the tail, so offline validation cannot catch the deviation. This
-test is the decider: RENDERS -> the actor path tolerates the no-tail hybrid;
-CRASHES (page-aligned AV signature) -> the tail/Flags=0 conversion is the
-next candidate fix (NOT done here: the .chr stays byte-identical to Phase 3A
-per authorization).
+CONVERGENCE: ensure() updates key fields on EXISTING rows too (stale
+v1.5.19-era client DBs carry the old .cdf chain at these ids -- they get
+repointed in place, never skipped).
 
-Untouched: 8000012-8000018, stock 2257/162/46, game_pak, the staged package.
+Untouched: 8000012-8000018, stock 2257/162/46, game_pak, Stonegolem
+originals, staging/ (keeps the full validated package).
 
 Usage:
   python register_baium_awake_boss.py --db <compact.sqlite3> --status
@@ -69,9 +64,9 @@ TEST_MODEL  = 8000015
 TEST_ACTOR  = 8000013
 NPC_SRC     = 2257        # stock Stone Golem -- the 8000018 control's source
 MODEL_SRC   = 162         # stock 'stonegolem' models row -> ActorModel/46
-ACTOR_SRC   = 46          # stock Stonegolem actor profile
+ACTOR_SRC   = 46          # stock Stonegolem actor profile (.chr-DIRECT chain)
 NPC_NAME    = "BaiumAwakeTest"
-CDF_PATH    = "objects/characters/monster/baium/baium_statue/baium_awake.cdf"
+ACTOR_FILE  = "objects/characters/monster/baium/baium_statue/baium_awake.chr"
 
 
 def cols(c, t):
@@ -97,25 +92,51 @@ def clone(c, table, src_id, new_id, overrides):
 
 
 def ensure(c, verbose=True):
-    added = []
+    """Idempotent registration WITH CONVERGENCE: existing rows (e.g. stale
+    v1.5.19-era client DBs carrying the old .cdf chain at these ids) get
+    their key fields updated in place -- never skipped."""
+    added, fixed = [], []
     if not has(c, "actor_models", TEST_ACTOR):
         clone(c, "actor_models", ACTOR_SRC, TEST_ACTOR,
-              {"model_file": CDF_PATH})
+              {"model_file": ACTOR_FILE})
         added.append(f"actor_models {TEST_ACTOR} (stock 46 clone, model_file -> "
-                     f"{CDF_PATH}; animation_graph monster_full_body.xml kept)")
+                     f"{ACTOR_FILE}; .chr-DIRECT chain, no .cdf; animation_graph "
+                     f"monster_full_body.xml kept stock)")
+    else:
+        r = c.execute("SELECT model_file FROM actor_models WHERE id=?",
+                      (TEST_ACTOR,)).fetchone()
+        if r and r[0] != ACTOR_FILE:
+            c.execute("UPDATE actor_models SET model_file=? WHERE id=?",
+                      (ACTOR_FILE, TEST_ACTOR))
+            fixed.append(f"actor_models {TEST_ACTOR}.model_file repointed -> {ACTOR_FILE}")
     if not has(c, "models", TEST_MODEL):
         clone(c, "models", MODEL_SRC, TEST_MODEL,
               {"sub_id": TEST_ACTOR, "name": "baium_awake_test",
                "comment": "baium_awake_test"})
         added.append(f"models {TEST_MODEL} (ActorModel -> actor {TEST_ACTOR})")
+    else:
+        r = c.execute("SELECT sub_id FROM models WHERE id=?", (TEST_MODEL,)).fetchone()
+        if r and r[0] != TEST_ACTOR:
+            c.execute("UPDATE models SET sub_id=? WHERE id=?", (TEST_ACTOR, TEST_MODEL))
+            fixed.append(f"models {TEST_MODEL}.sub_id repointed -> {TEST_ACTOR}")
     if not has(c, "npcs", TEST_NPC):
         clone(c, "npcs", NPC_SRC, TEST_NPC,
               {"name": NPC_NAME, "model_id": TEST_MODEL})
         added.append(f"npcs {TEST_NPC} '{NPC_NAME}' (verbatim stock 2257 clone, "
                      f"model {TEST_MODEL}; ai/aggression/scale/level/grade/faction stock)")
+    else:
+        r = c.execute("SELECT model_id FROM npcs WHERE id=?", (TEST_NPC,)).fetchone()
+        if r and r[0] != TEST_MODEL:
+            c.execute("UPDATE npcs SET model_id=? WHERE id=?", (TEST_MODEL, TEST_NPC))
+            fixed.append(f"npcs {TEST_NPC}.model_id repointed -> {TEST_MODEL}")
     if verbose:
-        print("  " + ("; ".join(added) if added else "(already registered)"))
-    return added
+        if added:
+            print("  " + "; ".join(added))
+        if fixed:
+            print("  CONVERGED: " + "; ".join(fixed))
+        if not added and not fixed:
+            print("  (already registered, chain converged)")
+    return added + fixed
 
 
 def status(db):

@@ -191,11 +191,7 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     import register_baium_crash_test
     register_baium_crash_test.apply(db)   # GATE B2 phase 1: stock-Stonegolem crash-isolation test NPC 8000018
     import register_baium_awake_boss
-    # Phase 3C.1 test NPC 8000019 RETIRED 2026-12-15 (operator): keep its rows
-    # BLANK on every apply (idempotent; also cleans client DBs that ran the
-    # v1.5.19 patcher). Re-test = restore the .apply() call + re-copy the
-    # baium_awake.chr/.cdf/.cal assets (staging/ keeps the validated set).
-    register_baium_awake_boss.rollback(db)
+    register_baium_awake_boss.apply(db)   # Phase 3C.1 bisect T1 (2026-12-15): 8000019 ActorModel, actor -> baium_awake.chr DIRECT (.chr-direct chain, no .cdf/.cal); convergence repoints stale v1.5.19-era rows in place
     status(db)
     print("APPLY_DONE")
 
