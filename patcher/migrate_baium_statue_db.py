@@ -190,6 +190,8 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     register_baium_actormodel.apply(db)   # v1.5.14: PrefabModel -> ActorModel (interaction + full unit UI)
     import register_baium_crash_test
     register_baium_crash_test.apply(db)   # GATE B2 phase 1: stock-Stonegolem crash-isolation test NPC 8000018
+    import register_baium_awake_boss
+    register_baium_awake_boss.apply(db)   # Phase 3C.1: awakened .chr chain test NPC 8000019
     status(db)
     print("APPLY_DONE")
 
@@ -221,6 +223,8 @@ def rollback(db):
     register_baium_actormodel.rollback(db)   # revert the ActorModel conversion (v1.5.14)
     import register_baium_crash_test
     register_baium_crash_test.rollback(db)   # remove the crash-isolation test NPC (GATE B2 phase 1)
+    import register_baium_awake_boss
+    register_baium_awake_boss.rollback(db)   # remove the awakened .chr chain test NPC (Phase 3C.1)
     print("ROLLBACK_DONE")
 
 def promote(db):
