@@ -18,7 +18,8 @@ if not defined PYCMD (
 echo Searches your client folder for the game log, then prints the
 echo ~40 lines immediately before the last crash (the EXCEPTION block).
 echo.
-echo Run this AFTER reproducing the crash (spawn 8000013, let it crash).
+echo Run this AFTER reproducing the crash (spawn the test NPC, e.g.
+echo /spawn npc 8000019, let it crash).
 echo.
 %PYCMD% "%~dp0crashlog.py" %*
 echo.

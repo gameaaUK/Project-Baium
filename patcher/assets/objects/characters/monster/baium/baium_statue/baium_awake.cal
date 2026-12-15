@@ -1,8 +1,0 @@
-#filepath = animations\monster\stonegolem
-
-$AnimEventDatabase = animations\monster\stonegolem\event_database.animevents
-$SoundEventDatabase = animations\monster\stonegolem\sound_event_database.animevents
-$TracksDBH         = animations\monster\stonegolem\stonegolem.dbh
-
-$Include = objects\characters\global_monster.cal
-$Include = objects\characters\global_monster_weapon.cal

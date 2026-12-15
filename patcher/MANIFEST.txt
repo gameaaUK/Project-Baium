@@ -1,16 +1,13 @@
 # MANIFEST.txt — md5 of every file this patcher ships/distributes.
 # format: <md5>  <relative/path>   (self-update compares these; regenerate on any change)
 c08eb2ca726f13f4292593da1a4ba08c  BaiumBisect.cmd
-db81b0c357afe89e6b97dbb776f984ac  BaiumCrashLog.cmd
+57d1d0f8d20782d4b101e27c257a65b1  BaiumCrashLog.cmd
 612c50161bc18cddf20a3e445fb8cc9d  BaiumPatcher.cmd
 5cc82c9e5f584187b5336d4144db7828  BaiumRestore.cmd
 b948c5e7ac074990286150679484d1c4  BaiumStep3.cmd
 6e73b7727edfbdd6b452e21bb83137d8  README.txt
-a52571dba2a50bc34d2bd1a272a1e60b  VERSION
-dc95c9c32f2601ff486dcf28ee3c8e1f  assets/objects/characters/monster/baium/baium_statue/baium_awake.cal
-dc4ae59fbb674644a47bf333533e51f0  assets/objects/characters/monster/baium/baium_statue/baium_awake.cdf
+c033c7649352cd5d6978b21605cc33a9  VERSION
 f4f54149d4bc274078b8be6ca5bfb2f2  assets/objects/characters/monster/baium/baium_statue/baium_awake.cgf
-4e0541fa1bc92e9d541a58ec65f7ef25  assets/objects/characters/monster/baium/baium_statue/baium_awake.chr
 84bf7a88a02d613f628675d52083d187  assets/objects/characters/monster/baium/baium_statue/baium_awake.mtl
 ec33cd991ab5ab1bd5635b40ce6a96b7  assets/objects/characters/monster/baium/baium_statue/baium_awake_ddn.dds
 58a4973b17190588bc1d3bf7bdb9d673  assets/objects/characters/monster/baium/baium_statue/baium_awake_t00_df.dds
@@ -30,12 +27,12 @@ ec33cd991ab5ab1bd5635b40ce6a96b7  assets/objects/characters/monster/baium/baium_
 de3e50576c84507e2904b583982a3fad  assets/objects/characters/monster/baium/baium_statue/baium_statue_sp.dds
 ebf15c46de181265858ec718c0ec37e6  assets/objects/characters/monster/baium/baium_statue/baium_stone.cgf
 c7673bcfd3805600a09f37819305654b  assets/objects/characters/monster/baium/baium_statue/baium_stone.mtl
-8fb8351ee0b10cfa33019dafdbeb0857  crashlog.py
-efc99472d15aa3045d237a7a113fffee  migrate_baium_statue_db.py
+5fcc287614b778f92acf64071ea92148  crashlog.py
+104ec16ca2b7f228dda7cbca1951b68b  migrate_baium_statue_db.py
 d9ee200ec2ce7158eb6845d1ce5cfa56  pak_add.py
 fc5478e5b7e42b7ad8483fc813a6d979  patcher.py
 5d5efd4885da8fe0e8407286849b83c0  register_baium_actormodel.py
-d3dd664f3bcdb32aac47f7ba1a4cb3b4  register_baium_awake_boss.py
+be45aebfda5d0179b44b00d2bfd5f155  register_baium_awake_boss.py
 7b96807dd9096ec6b79d9a2581b0f472  register_baium_awaken_interaction.py
 164d5cfdf7bce45a9d2fc1ad190fec5d  register_baium_awakened_boss.py
 adbe77dbe9f9e3932ff73cad18b5e220  register_baium_awakened_static.py

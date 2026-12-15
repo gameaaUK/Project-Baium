@@ -4,6 +4,17 @@ isolated test NPC 8000019 'BaiumAwakeTest' -- the FIRST in-client test of the
 custom awakened character chain (baium_awake.cdf -> .chr -> .cal -> .mtl ->
 corrected textures) built in Phase 3A/3C.1.
 
+RETIREMENT (2026-12-15, operator instruction): 8000019 was traced, deleted,
+and left blank -- npcs 8000019 / models 8000015 / actor_models 8000013 removed
+from the server DB, the apply-side wiring replaced by a keep-blank call in
+migrate, and the exclusive assets (baium_awake.chr/.cdf/.cal) pulled from the
+patcher assets (the corrected diffuses + .mtl stay: 8000015's static chain
+uses them). The staging package (repo staging/) keeps the full validated set.
+Re-test path: restore the apply() call here + re-copy the three assets; the
+trace below (and the game_stances finding: stock actors carry 9 stance rows,
+every cloned actor row carries ZERO -- a prime crash suspect for the client)
+is the reference for the next attempt.
+
 Design (docs/10 rule: ONE variable per test cycle):
   8000018 'StonegolemTest' (GATE B2 phase 1) is the proven control -- a
   verbatim clone of stock Stone Golem NPC 2257 on the STOCK ActorModel chain,
@@ -140,16 +151,25 @@ def apply(db):
           file=sys.stderr if not r else sys.stdout)
 
 
-def rollback(db):
+def rollback(db, verbose=True):
+    """Delete the 8000019 chain rows if present; idempotent. Used both as the
+    explicit --rollback and (since the 2026-12-15 retirement) from migrate
+    apply() to KEEP THE ROWS BLANK on every patcher run."""
     c = sqlite3.connect(db)
+    removed = []
     for t, i in (("npcs", TEST_NPC), ("models", TEST_MODEL),
                  ("actor_models", TEST_ACTOR)):
         if has(c, t, i):
             c.execute(f"DELETE FROM {t} WHERE id=?", (i,))
+            removed.append(f"{t} {i}")
     c.commit()
     c.close()
-    print(f"  removed npcs {TEST_NPC}, models {TEST_MODEL}, "
-          f"actor_models {TEST_ACTOR} (no other row touched)")
+    if verbose:
+        if removed:
+            print(f"  removed {', '.join(removed)} (no other row touched)")
+        else:
+            print("  (nothing to remove -- 8000019 chain already blank)")
+    return removed
 
 
 def main():
