@@ -1,0 +1,100 @@
+Output format set to glTF Binary (.glb)
+Found input: /home/archeage/.hermes/cache/scratch/val_3c1_staging/baium_awake.chr
+[INF:Program] [1/1 0.00%] /home/archeage/.hermes/cache/scratch/val_3c1_staging/baium_awake.chr
+[WRN:baium_awake.chr] Could not find material file for library: baium_awake, skipping
+[WRN:baium_awake.chr] Creating dummy materials for library: baium_awake
+[WRN:baium_awake.chr] Bone[Bip01 Pelvis]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Spine]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Spine1]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Spine2]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Neck]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Head]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B EChainR 01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B EChainR 02]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B EChainL 01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B EChainL 02]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Hit]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Clavicle]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L UpperArm]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Forearm]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Hand]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger0]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger1]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger11]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger2]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger21]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger3]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Finger31]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Prop2]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL02]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL03]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL04]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL05]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL06]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL07]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL08]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL09]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL10]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL11]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL12]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL13]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL14]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL15]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL16]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL17]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL18]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL19]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainL20]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[item hand l]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Clavicle]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R UpperArm]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Forearm]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Hand]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger0]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger1]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger11]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger2]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger21]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger3]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Finger31]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 Prop3]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR01]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR02]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR03]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR04]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR05]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR06]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR07]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR08]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR09]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR10]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR11]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR12]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR13]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR14]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR15]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR16]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR17]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR18]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR19]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B ChainR20]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[item hand r]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[B gear]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Thigh]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Calf]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Foot]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Toe0]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Toe0Nub]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 L Heel]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Thigh]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Calf]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Foot]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Toe0]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Toe0Nub]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[Bip01 R Heel]: Self-reference detected, treating as root
+[WRN:baium_awake.chr] Bone[camera]: Self-reference detected, treating as root
+[INF:baium_awake.chr] Saved: baium_awake.glb in /home/archeage/.hermes/cache/scratch/val_3c1_staging
+[INF:Program] Finished. Rendered 1 file(s)

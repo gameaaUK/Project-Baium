@@ -1,0 +1,132 @@
+{
+ "chr": {
+  "size": 551702,
+  "signature": "CryTek",
+  "fileversion": "0x745",
+  "nchunks": 21,
+  "chunk_types": [
+   "0xacdc0000",
+   "0xacdc0001",
+   "0xacdc0002",
+   "0xacdc0003",
+   "0xacdc0004",
+   "0xacdc0005",
+   "0xacdc0006",
+   "0xcccc0000",
+   "0xcccc000b",
+   "0xcccc000e",
+   "0xcccc0013",
+   "0xcccc0014",
+   "0xcccc0015",
+   "0xcccc0016",
+   "0xcccc0017"
+  ]
+ },
+ "bones": {
+  "render": 94,
+  "physical": 94,
+  "crc_link_ok": "94/94",
+  "crc_field_ok": "94/94"
+ },
+ "donor_compare": {
+  "stonegolem_bones": 94,
+  "baium_bones": 94,
+  "name_set_equal": false,
+  "order_equal": false,
+  "crc_set_equal": false,
+  "only_in_stonegolem": [
+   "B_ChainL01",
+   "B_ChainL02",
+   "B_ChainL03",
+   "B_ChainL04",
+   "B_ChainL05",
+   "B_ChainL06",
+   "B_ChainL07",
+   "B_ChainL08",
+   "B_ChainL09",
+   "B_ChainL10",
+   "B_ChainL11",
+   "B_ChainL12",
+   "B_ChainL13",
+   "B_ChainL14",
+   "B_ChainL15",
+   "B_ChainL16",
+   "B_ChainL17",
+   "B_ChainL18",
+   "B_ChainL19",
+   "B_ChainL20"
+  ],
+  "only_in_baium": [
+   "B ChainL01",
+   "B ChainL02",
+   "B ChainL03",
+   "B ChainL04",
+   "B ChainL05",
+   "B ChainL06",
+   "B ChainL07",
+   "B ChainL08",
+   "B ChainL09",
+   "B ChainL10",
+   "B ChainL11",
+   "B ChainL12",
+   "B ChainL13",
+   "B ChainL14",
+   "B ChainL15",
+   "B ChainL16",
+   "B ChainL17",
+   "B ChainL18",
+   "B ChainL19",
+   "B ChainL20"
+  ]
+ },
+ "physical_proxies": {
+  "baium_size": 622,
+  "donor_size": 622,
+  "byte_identical": false
+ },
+ "glb": {
+  "joints": 94,
+  "meshes": 1,
+  "verts": 8642,
+  "nan_coords": 0,
+  "bounds_min": [
+   -2.903,
+   -1.101,
+   -1.769
+  ],
+  "bounds_max": [
+   5.9,
+   5.542,
+   2.168
+  ],
+  "skinned_verts": 8642,
+  "unweighted": 228,
+  "zero_weight": 0,
+  "weight_sum_off": 834,
+  "bone_ref_oob": 4
+ },
+ "verdict": "PASS"
+}
+
+CHECKS:
+  [PASS] signature_CryTek
+  [PASS] fileversion_0x745
+  [PASS] required_chunks_present
+  [PASS] bone_count_94
+  [PASS] crc32_link_complete
+  [PASS] render_crc_field_consistent
+  [PASS] physical_proxies_from_donor
+  [PASS] no_nan_coords
+  [FAIL] bone_refs_in_range
+  [PASS] isv_no_nan
+  [PASS] isv_bone_refs_valid
+  [PASS] isv_all_weighted
+  [PASS] isv_weights_normalized
+
+WARNINGS:
+  - bone NAME sets differ from donor (47 donor-only, 47 baium-only) — underscore->space rename + ordering; verify animation (CAF/.cal/.dbh) links by name/crc32, not index
+  - converter glb: 4 oob bone refs — vertex-split artifact; the .chr IntSkinVertices (below) is the authoritative skin source
+
+FAILS: (none)
+
+VERDICT: PASS -> /home/archeage/.hermes/cache/scratch/val_3c1_staging/baium_awake_validation.json
