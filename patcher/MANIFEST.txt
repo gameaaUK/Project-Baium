@@ -6,9 +6,9 @@ c08eb2ca726f13f4292593da1a4ba08c  BaiumBisect.cmd
 5cc82c9e5f584187b5336d4144db7828  BaiumRestore.cmd
 b948c5e7ac074990286150679484d1c4  BaiumStep3.cmd
 6e73b7727edfbdd6b452e21bb83137d8  README.txt
-f06960ff37a570cdc3185fefbe2dc421  VERSION
+b55faa529a2413f6fd966ccb90f9f730  VERSION
 f4f54149d4bc274078b8be6ca5bfb2f2  assets/objects/characters/monster/baium/baium_statue/baium_awake.cgf
-4e0541fa1bc92e9d541a58ec65f7ef25  assets/objects/characters/monster/baium/baium_statue/baium_awake.chr
+b162cfeafae19b6888a8402c892e637e  assets/objects/characters/monster/baium/baium_statue/baium_awake.chr
 84bf7a88a02d613f628675d52083d187  assets/objects/characters/monster/baium/baium_statue/baium_awake.mtl
 ec33cd991ab5ab1bd5635b40ce6a96b7  assets/objects/characters/monster/baium/baium_statue/baium_awake_ddn.dds
 58a4973b17190588bc1d3bf7bdb9d673  assets/objects/characters/monster/baium/baium_statue/baium_awake_t00_df.dds

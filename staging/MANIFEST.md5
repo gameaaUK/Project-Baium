@@ -1,12 +1,13 @@
 # MANIFEST — awakened Baium staging package (Phase 3C.1 approved textures)
-# generated 2026-12-15; md5sum-compatible (verify: md5sum -c MANIFEST.md5)
+# generated 2026-12-15 (v1.5.22: baium_awake.chr MeshSubsets stock-layout fix); md5sum-compatible (verify: md5sum -c MANIFEST.md5)
 
 32e97b632caf8e3ec27b00feb9376660  scripts/p3c1_build_staging.py
 3ea07131253288b73885f4760d9b63cb  scripts/p3c1_pak_list.py
 3a39622cf1aad0ec9631c31e410356d8  scripts/p3c1_validate_staging.py
 dc95c9c32f2601ff486dcf28ee3c8e1f  objects/characters/monster/baium/baium_statue/baium_awake.cal
 dc4ae59fbb674644a47bf333533e51f0  objects/characters/monster/baium/baium_statue/baium_awake.cdf
-4e0541fa1bc92e9d541a58ec65f7ef25  objects/characters/monster/baium/baium_statue/baium_awake.chr
+b162cfeafae19b6888a8402c892e637e  objects/characters/monster/baium/baium_statue/baium_awake.chr
+4e0541fa1bc92e9d541a58ec65f7ef25  objects/characters/monster/baium/baium_statue/baium_awake.chr.bak-meshsubsets-prefix-20261215
 84bf7a88a02d613f628675d52083d187  objects/characters/monster/baium/baium_statue/baium_awake.mtl
 ec33cd991ab5ab1bd5635b40ce6a96b7  objects/characters/monster/baium/baium_statue/baium_awake_ddn.dds
 58a4973b17190588bc1d3bf7bdb9d673  objects/characters/monster/baium/baium_statue/baium_awake_t00_df.dds

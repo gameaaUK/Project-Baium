@@ -74,6 +74,34 @@ Date: 2026-12-15
 - .bonelodxml: donor stonegolem.bonelodxml (5070 B, md5 4925ecaa8be6ff1c15bc2714017d6c53, in pak) is the candidate for the 94-bone skeleton; NOT included per the brief list — decide at the registration step.
 - Client test (Windows) remains the final gate; nothing registered yet.
 
+## Addendum — MeshSubsets STOCK-LAYOUT FIX (v1.5.22, 2026-12-15, operator highest priority)
+
+baium_awake.chr MeshSubsets forced to the exact layout that fixed the static
+stone (v1.5.3): Flags=0 + the same two 36B records verbatim, bone array and
+count dropped, nothing after. Was: Flags=2 + 2 records + 49-bone u16 array +
+ZERO tail (206 B chunk — the stone-crash hybrid shape). Now: 104 B chunk —
+identical layout to the proven baium_statue.chr (v1.5.5) and the 4/4 stock
+cgf:// PrefabModel convention. File 551,702 -> 551,600 B (-102).
+md5 4e0541fa1bc92e9d541a58ec65f7ef25 (Phase 3A) -> b162cfeafae19b6888a8402c892e637e.
+The .chr is therefore NO LONGER byte-identical to Phase 3A — it is Phase 3A +
+this correction; pre-fix backup kept as baium_awake.chr.bak-meshsubsets-prefix-
+20261215 (md5 4e0541fa = the Phase-3A bytes). Tool: tools/fix_chr_meshsubsets.py
+(generic; rebuilds the file, preserves the SourceInfo no-header exception and
+trailing padding; asserts every other chunk payload byte-identical — it did).
+
+Re-validation (offline, 2026-12-15): chr_struct_dump 21 chunks all in bounds,
+FileVersion 0x745; cgf-converter round-trip rc=0 (known 'camera Self-reference'
+warning = the documented converter quirk); chr_validate_baium VERDICT PASS —
+94 render + 94 physical bones, crc32 linkage 94/94, isv audit 4321 verts /
+0 NaN / 0 unweighted / weights normalized; records verified verbatim
+[(0,12714,0,2643,0),(12714,7314,2643,1678,1)] = the umodel sections
+(12714+7314=20028 indices, 2643+1678=4321 verts, MatID 0/1).
+
+Test impact: 8000019's registration is UNCHANGED (T1 chr-direct shape, zero
+stances inherited); the corrected .chr is the single changed variable for the
+next isolated client test. Suspect ranking after this fix: if it still crashes,
+game_stances-zero (T2) is next; the MeshSubsets hybrid is now corrected.
+
 ## Addendum — MeshSubsets comparison vs working stock characters (2026-12-15, pre-8000019 authorization)
 
 Quick safety comparison requested before the isolated 8000019 test. MeshSubsets
