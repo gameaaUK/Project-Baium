@@ -67,3 +67,40 @@ Lesson: a client-DB restore is a full reset of client-side resolution — re-run
 3. **A verbatim-copy shim is a hypothesis, not a solution.** The PhysicalProxies chunk counts reference the juggernaut's geometry; if physics misbehaves later, that's the first suspect.
 4. **Noise ≠ signal.** Pre-existing log errors (skill 15533, item containers) appear in every session; only deltas during the test window matter.
 5. **The user is the only Windows client.** Every client-side claim is NOT TESTED until they report. Prepare install/rollback/verify steps so one round-trip answers one clean question.
+
+## Phase 3C.1 awakened-.chr bisect series — RESULTS (2026-12-15, v1.5.19→v1.5.24)
+
+Three client tests of the awakened Baium .chr, each varying the DB chain while
+keeping the same .chr (baium_awake.chr):
+
+| Test | Design | Result |
+|---|---|---|
+| v1.5.19 | full custom chain: .cdf → .chr → .cal → .mtl, actor cloned from 46 | CRASH |
+| v1.5.21 T1 | stock-46 profile (9 stances, monster graph), .chr-DIRECT (no .cdf/.cal) | CRASH |
+| v1.5.23 T2 | anthalon-467 profile (player graph) + 9 cloned stances + baium_awake.cal + MeshSubsets-FIXED .chr (b162cfea) | CRASH ("it didnt work") |
+
+**The only constant across all three is the .chr content (+ its .mtl/Illum
+path) — not the DB chain.** Ruled out as sole cause: chain shape
+(PrefabModel/ActorModel/.cdf/.cal), stance rows (cloned 9/9, still crashed),
+animation binding (.cal present, still crashed), MeshSubsets chunk shape
+(fixed to stock Flags=0+records layout in v1.5.22, still crashed).
+
+NOT yet ruled out — the next variables, cheapest first:
+1. **The .chr content itself**: run the SAME chain with a known-good .chr
+   (anthalon's own, still in the pak). If it renders through the 8000019
+   chain, the chain is proven good and the .chr is the culprit; if it also
+   crashes, the chain/registration is still implicated.
+2. The custom .mtl / Illum shader path (the stone .cgf proves stock Illum
+   works, but baium_awake.mtl is custom-authored).
+3. Mesh scale: 4321 verts / 20028 indices / 94 bones — within the stock
+   giant's envelope (3640/12798/205) but never tested at this size; a
+   decimated re-export bisects it.
+4. Root bone named 'Baium' (not 'Bip01') — skeleton/anim binding may expect
+   a conventional root name.
+
+v1.5.24: 8000019 RETIRED — migrate wiring calls rollback() so client DBs
+converge to the operator's end state (custom rows 8000012/8000014/8000015
+only). Assets kept for re-test: fixed .chr (b162cfea), baium_awake.cal,
+corrected diffuses, and the working animated HTML preview (Pages:
+preview/baium_awake_animated.html — the .chr renders fine in three.js, so
+the fault is client-parser-specific, not geometry-corrupt).

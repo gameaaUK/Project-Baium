@@ -9,6 +9,11 @@ every stock actor carries 9 stance rows, every cloned actor row carried ZERO
 (no register script ever copied game_stances). v1.5.21 re-registered it as
 T1 (stock-46 clone, .chr-direct, zero stances). v1.5.23 RE-REGISTERS per
 operator: "use anthalon animation and use 8000015 to create a new 8000019".
+RESULT: CRASHED like the previous two designs -> RETIRED in v1.5.24
+(migrate keeps the rows blank). Three chain designs (v1.5.19 custom,
+v1.5.21 stock-46, v1.5.23 anthalon-467+stances+.cal) all crashed
+identically: the constant is the .chr CONTENT, not the DB chain.
+The script is kept for re-test once the .chr is rebuilt/validated.
 
 CURRENT DESIGN (v1.5.23) -- anthalon's animation profile + 8000015's identity
 + the corrected awakened .chr:

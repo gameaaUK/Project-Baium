@@ -191,7 +191,7 @@ def apply(db, source_npc=DEFAULT_SOURCE_NPC, with_name_text=False):
     import register_baium_crash_test
     register_baium_crash_test.apply(db)   # GATE B2 phase 1: stock-Stonegolem crash-isolation test NPC 8000018
     import register_baium_awake_boss
-    register_baium_awake_boss.apply(db)   # Phase 3C.1 bisect T1 (2026-12-15): 8000019 ActorModel, actor -> baium_awake.chr DIRECT (.chr-direct chain, no .cdf/.cal); convergence repoints stale v1.5.19-era rows in place
+    register_baium_awake_boss.rollback(db)   # 8000019 RETIRED (v1.5.24, 2026-12-15): the Phase 3C.1 bisect series is exhausted -- v1.5.19 (full custom chain), v1.5.21 T1 (stock-46 profile, .chr-direct) and v1.5.23 T2 (anthalon-467 profile + 9 cloned stances + baium_awake.cal) ALL crashed identically. The only constant across the three is the .chr CONTENT (baium_awake.chr / .mtl path), not the DB chain. Rows are removed here so client DBs converge to the operator's requested end state (only 8000012/8000014/8000015 custom rows); re-register by swapping this call back to .apply(db).
     status(db)
     print("APPLY_DONE")
 
